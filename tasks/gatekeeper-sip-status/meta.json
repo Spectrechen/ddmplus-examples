@@ -1,0 +1,20 @@
+{
+  "summary": "Reports once a day and after a restart whether Gatekeeper and System Integrity Protection (SIP) are on.",
+  "tags": [
+    "security",
+    "compliance",
+    "gatekeeper"
+  ],
+  "mdm": [
+    "any"
+  ],
+  "needs": [],
+  "minVersion": "0.7.0",
+  "status": "draft",
+  "sources": [
+    "https://github.com/usnistgov/macos_security/blob/main/src/mscp/data/rules/os/os_sip_enable.yaml",
+    "https://github.com/usnistgov/macos_security/blob/main/src/mscp/data/rules/os/os_gatekeeper_enable.yaml",
+    "https://support.apple.com/121011"
+  ],
+  "author": "Spectrechen"
+}

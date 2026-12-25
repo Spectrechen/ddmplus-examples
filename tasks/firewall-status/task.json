@@ -1,0 +1,25 @@
+{
+  "id": "firewall-status",
+  "name": "Report the application firewall",
+  "when": {
+    "every": "1d"
+  },
+  "actions": [
+    {
+      "script": "payloads/firewall-status.sh",
+      "parameters": [
+        "--getglobalstate"
+      ],
+      "timeout": "1m",
+      "report": "firewall"
+    },
+    {
+      "script": "payloads/firewall-status.sh",
+      "parameters": [
+        "--getstealthmode"
+      ],
+      "timeout": "1m",
+      "report": "firewallStealth"
+    }
+  ]
+}
