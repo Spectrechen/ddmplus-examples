@@ -17,6 +17,10 @@ Examples a Mac administrator can take as they are or with small changes: real, c
   check again, with a `report` key) for anything "make sure X is so"; built-in tests `process`, `extension`,
   `profile`, `uptime`, `diskFree`, `battery`, `script`; `collect security`. Don't add `rollout` to examples: that's
   the admin's choice per fleet; mention it in the README where a staged start makes sense.
+- Also new in 0.7.1 (same `minVersion`): `receipt` and `version` on a package action, so an installed package isn't
+  installed again; `userCanStart` for tasks a user may start with `ddmplus start <id>` (always with a `limit`, and only
+  for harmless tasks such as an inventory update); `collect mscp` for the results of the admin's own mSCP compliance
+  script (never include the generated script or its rules in an example, say in the README how to make it).
 - May start on unified log messages (`{"log": {…}}` in `when.events`, ddm+ 0.7.1, docs/CONFIG.md "Log messages"):
   always with the logging `process`, narrowed by `subsystem`, `contains` or `level: error`, with `count`/`within`
   and a `limit`. Set `minVersion` to `0.7.1` for those.
@@ -31,7 +35,7 @@ Examples a Mac administrator can take as they are or with small changes: real, c
    decompile or copy from vendor agents; don't paste forum posts.
 2. Write each task by the rules of docs/CONFIG.md. If the format can't express something, say so in the pull request
    instead of inventing keys: ddm+ refuses unknown keys.
-3. Set `"status": "draft"` and `"minVersion": "0.7.0"` (or `0.7.1` for log rules).
+3. Set `"status": "draft"` and `"minVersion": "0.7.0"` (or `0.7.1` if it uses anything new in 0.7.1).
 4. Run `python3 tools/build-index.py`; it must pass. Commit `index.json` too.
 5. Open a pull request per batch of at most 5 related examples, on a branch, never pushing to main. In the pull
    request list each example with one line, its sources, and anything you were unsure about.
