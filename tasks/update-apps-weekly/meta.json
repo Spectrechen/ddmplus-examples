@@ -1,0 +1,21 @@
+{
+  "summary": "Updates Chrome, Firefox, Slack and Zoom with Installomator once a week, but only those that are installed. Asks before it closes an app that is in use.",
+  "tags": [
+    "updates",
+    "apps",
+    "installomator"
+  ],
+  "mdm": [
+    "any"
+  ],
+  "needs": [
+    "installomator"
+  ],
+  "minVersion": "0.7.0",
+  "status": "draft",
+  "sources": [
+    "https://github.com/Installomator/Installomator/wiki",
+    "https://github.com/Installomator/Installomator/tree/main/fragments/labels"
+  ],
+  "author": "Spectrechen"
+}

@@ -1,0 +1,18 @@
+{
+  "summary": "Reports how many days ago the Mac was started and, on Mondays and Thursdays, asks the user to restart once it has been running for 14 days or more.",
+  "tags": [
+    "maintenance",
+    "updates",
+    "user"
+  ],
+  "mdm": [
+    "any"
+  ],
+  "needs": [],
+  "minVersion": "0.7.0",
+  "status": "draft",
+  "sources": [
+    "https://www.engadget.com/2242747/how-to-speed-up-macbook/"
+  ],
+  "author": "Spectrechen"
+}
