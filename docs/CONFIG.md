@@ -1,0 +1,269 @@
+# config.json reference (formatVersion 2)
+
+This is the config.json format of ddm+. Check a file with `ddmplus validate <config.json or bundle folder>`.
+
+Decoding is strict: an unknown key anywhere is an error that names the key, so typos fail in `validate` instead of
+being ignored.
+
+## Where it comes from
+1. **DDM bundle** (main channel): `config.json` at the root of the zip the MDM sends ([DDM.md](DDM.md)). Payload paths
+   are relative to the bundle and may not contain `..`.
+2. **Local**: `/Library/Application Support/ddmplus/config.json` (or `ConfigPath` from the profile). Payload paths
+   must be absolute. If a profile for `com.spectrechen.ddmplus` is installed, its settings win over `settings`.
+   The file must be owned by root and not writable by others, in root-owned folders, so only an administrator (who
+   could run anything as root anyway) can place it. It exists for tests and Macs without DDM. To switch it off, set
+   `DisableLocalConfig` to `true` in the profile: ddm+ then runs only a configuration delivered by DDM.
+
+If the active configuration is invalid, ddm+ runs nothing, keeps its state (once-only tasks don't run again when the
+configuration comes back), reports `health.configError`, and allows only read-only verbs.
+
+## Top level
+
+```json
+{
+  "formatVersion": 2,
+  "settings": { "DeniedVerbs": ["resetTask"], "AllowForce": false, "MaxParallel": 4, "LogLevel": "info" },
+  "vendors": {
+    "jamf": { "path": "/usr/local/jamf/bin/jamf", "teamID": "…" },
+    "notify": { "order": ["ratatoskr", "swiftDialog", "osascript"] },
+    "ratatoskr": { "install": { "url": "https://www.spectrechen.de/releases/Ratatoskr-0.1.4.pkg", "sha256": "…" } }
+  },
+  "brand": { "name": "Acme IT", "icon": "/Library/Application Support/Acme/logo.png", "helpdesk": "the IT Service Desk, +49 89 1234-567", "helpdeskURL": "https://help.acme.example" },
+  "tasks": [ … ],
+  "reports": { … }
+}
+```
+
+| Key | Meaning |
+|---|---|
+| `settings` | `AllowedVerbs`, `DeniedVerbs`, `AllowForce`, `ConfigPath`, `MaxParallel` (1–16), `LogLevel` (`debug`, `info`, `notice`, `error`), `HelpdeskMaxPause` (1m–24h, see [Helpdesk pause](#helpdesk-pause)); profile only: `DisableLocalConfig` |
+| `vendors.jamf.path` | The jamf binary (default `/usr/local/jamf/bin/jamf`). Must be root-owned in root-owned folders |
+| `vendors.jamf.teamID` | Optional: the binary's code signature must carry this team ID |
+| `vendors.jamf.verifySignature` | Default `true`: `codesign --verify --strict` plus a Developer ID chain. Only test setups turn it off |
+| `vendors.notify.order` | Who shows `notify` actions, first that works wins. Default `["ratatoskr", "swiftDialog", "osascript"]` |
+| `vendors.ratatoskr` | `path` (default `/Applications/Ratatoskr.app/Contents/MacOS/ratatoskr-cli`), `teamID` (default `23VFRTF5KC`), `verifySignature`, optional `install` |
+| `vendors.swiftDialog` | `path` (default `/Library/Application Support/Dialog/Dialog.app/Contents/MacOS/Dialog`, the signed binary; `/usr/local/bin/dialog` is an unsigned wrapper script), `teamID` (default `PWA5E9TQ59`), `verifySignature`, optional `install` |
+| `brand` | Company wording for user texts: `name` fills `{brand}` (default "IT"), `helpdesk` fills `{helpdesk}` (default "your IT support"), `helpdeskURL` (https) fills `{helpdeskURL}`; `icon` (absolute path or `sf:<symbol>`) goes to Ratatoskr as the notice icon. Deadlines, escalation and buttons stay in Ratatoskr's own profile |
+| `vendors.installomator` | `path` (default `/usr/local/Installomator/Installomator.sh`; must be root-owned and not writable by others; a script has no code signature), `teamID` (signer of Installomator's release pkg, needed by `update installomator`; no default, check it with `pkgutil --check-signature`) |
+| `vendors.<tool>.install` | `{"url": "https://…pkg", "sha256": "…", "teams": ["…"]}`: if the tool is missing when a `notify` needs it, ddm+ downloads the pkg, checks the hash and the Developer ID Installer team (default: the tool's `teamID`) and installs it |
+
+## Tasks
+
+```json
+{
+  "id": "monday-updates",
+  "name": "20 Monday update policy",
+  "when": { "calendar": [ { "weekday": "mon", "time": "09:00" } ], "jitter": "20m" },
+  "if": { "screenUnlocked": true, "onACPower": true },
+  "missed": "catchUp",
+  "retries": { "count": 3, "after": "30m" },
+  "actions": [ { "jamf": "policy", "id": 123 } ]
+}
+```
+
+| Key | Meaning | Default |
+|---|---|---|
+| `id` | Letters, digits, `.`, `_`, `-`, max 64; `report.` is reserved | required |
+| `name` | Logs and run order | `id` |
+| `enabled` | | `true` |
+| `when` | Triggers; **any** makes the task due | required, at least one |
+| `if` | Conditions; **all** must hold before a due task starts | none |
+| `missed` | `catchUp`: a schedule slot missed while the Mac was off or asleep runs at the next chance. `skip`: a slot runs only within 10 minutes of its time | `catchUp` |
+| `limit` | `{"once": "perComputer"}`, `{"once": "perUser"}` (per console user on this Mac) or `{"atMostEvery": "1d"}` (since the last success) | none |
+| `retries` | `{"count": 1…10, "after": "15m"}`: after a failure the task becomes due again after `after`, up to `count` times | none |
+| `timeout` | Default timeout for each action | `30m` |
+| `parallel` | May run together with neighbouring parallel tasks (bounded by `MaxParallel`); not allowed with packages | `false` |
+| `actions` | Run in order; the task stops at the first failure | required |
+
+Durations: `"30s"`, `"5m"`, `"2h"`, `"1d"` or a number of seconds. Times: `"HH:MM"`, 24 h, the Mac's local time.
+
+Tasks that are due at the same time run in `name` order, numbers sorted numerically and case ignored (as Jamf orders
+policies). A due task waits while its conditions don't hold; more triggers while it waits don't queue more runs.
+
+### `when`
+
+| Key | Example | Notes |
+|---|---|---|
+| `every` | `"4h"` | At least `1m`. `validate` warns below `15m` for `jamf recon`. A new task runs once at the first pass, then once per interval |
+| `calendar` | `[{"weekday": ["mon", "thu"], "time": "09:00"}, {"day": 1, "time": "12:00"}, {"time": "18:00"}]` | `weekday` (one or a list), or `day` of the month, or neither (every day) |
+| `jitter` | `"20m"` | Per-Mac offset, stable (derived from the hardware UUID and the task ID). For `every` it defaults to the whole interval, so Macs spread out |
+| `events` | `["startup", "login", "wake", "networkChange", "configChanged", {"fileChanged": "/path"}, {"returned": "5d"}]` | See below |
+| `after` | `[{"task": "inventory", "result": "succeeded"}]` | `succeeded` (default), `failed` or `finished`; runs in the same agent pass right after that task. No loops |
+| `valueMatches` | `[{"report": "values.diskFreeGB", "lessThan": 20}]` | `equals`, `notEquals`, `lessThan`, `greaterThan` (numeric). Triggers when the match turns true, not while it stays true |
+
+Events are changes the agent notices between its passes (every 15 s). The first start after installing ddm+ only
+records a baseline, so nothing fires then. `startup`: the boot time changed. `login`: a different console user, or any
+user after a startup. `wake`: `kern.waketime` changed. `networkChange`: the set of active addresses changed (not on
+startup). `configChanged`: config.json's hash changed. `fileChanged`: inode, size or modification time changed. `returned`: the
+agent saw no pass for at least this long (Mac off, asleep or away; at least `1h`), e.g. back from holiday.
+
+### `if`
+
+| Key | Example | Checked with |
+|---|---|---|
+| `userLoggedIn` | `true` / `false` | Owner of `/dev/console` (not loginwindow or system accounts) |
+| `screenUnlocked` | `true` / `false` | `CGSSessionScreenIsLocked` of the console session in `IOConsoleUsers` (checked on macOS 27.2: matches `ioreg`) |
+| `onACPower` | `true` / `false` | IOKit power sources (desktops count as AC) |
+| `network` | `"reachable"` or `{"host": "jamf.example.com", "port": 443}` | An address that isn't link-local; for a host a TCP connect (3 s timeout, no data sent) |
+| `idleAtLeast` | `"10m"` | `HIDIdleTime` |
+| `window` | `{"from": "22:00", "to": "06:00", "weekdays": ["fri"]}` | Local time; `from` > `to` spans midnight, weekdays mean the day the window starts |
+| `osVersion` | `{"min": "15.4", "max": "26"}` | Numeric comparison |
+
+### Actions
+
+| Action | Example | Notes |
+|---|---|---|
+| Jamf | `{"jamf": "recon"}`, `{"jamf": "policy"}`, `{"jamf": "policy", "id": 123}`, `{"jamf": "policy", "event": "cleanCaches"}` | Fixed verbs only, no free command lines. Binary checked first |
+| Script | `{"script": "payloads/fix.sh", "as": "root", "parameters": ["a"], "sha256": "…", "timeout": "5m", "report": "fixResult"}` | Runs from a staged, hash-checked copy. `$1` `/`, `$2` computer name, `$3` console user, `$4`–`$11` parameters. `as: "user"` runs it in the console user's session with that user's rights (`launchctl asuser` + `sudo -u`); the task should have `if.userLoggedIn`. With `report`, the text between `<result>` and `</result>` becomes that report value |
+| Package | `{"package": "payloads/tool.pkg", "sha256": "…", "teams": ["ABCDE12345"], "timeout": "20m"}` | sha256 required; `teams` requires a Developer ID Installer signature from one of them. The path may be an `https://` URL: the pkg is downloaded into the root-only staging folder, then checked like a local one (`validate` warns without `teams`) |
+| Report value | `{"report": "lastInventory", "value": "{now}"}` | Placeholders `{now}` (ISO 8601), `{date}`, `{task}`, `{user}`, `{computer}`, `{brand}`, `{helpdesk}`, `{helpdeskURL}`, `{value:<key>}` (a report value, this run's first; also in notify texts) |
+| Patch apps | `{"patch": ["googlechromepkg", "zoom"], "notify": "silent", "blocking": "prompt_user", "promptTimeout": "4h", "ignoreAppStore": false, "logo": "brand", "timeout": "30m", "report": "patch"}` | Runs Installomator as root for each label. `notify` silent/success/all, `blocking` one of Installomator's actions (ignore, quit, quit_kill, silent_fail, prompt_user, prompt_user_then_kill, prompt_user_loop, tell_user, tell_user_then_kill, kill), `logo` an Installomator logo name, `brand` (brand.icon) or a path. Installomator `eval`s its arguments, so only these options with checked values are passed. Apps in use or a user who postpones count as deferred, not failed. `report` gets e.g. `zoom updated 6.1 → 6.2; slack deferred (app in use, exit 12)`, plus `<key>_updated`, `_deferred`, `_failed` counts. Not in parallel tasks |
+| Homebrew | `{"brew": "upgrade"}`, `{"brew": "upgrade", "formulae": ["jq"], "casks": ["firefox"], "greedy": true}`, `{"brew": "install", "formulae": ["git"]}`, `{"brew": "uninstall", "casks": ["x"]}`, `{"brew": "update"}`, `{"brew": "bundle", "file": "payloads/Brewfile", "sha256": "…"}` | Runs brew as the user who owns the Homebrew folder (`/opt/homebrew`, or `/usr/local/Homebrew`), never as root, with analytics and auto-update off. `upgrade` and `bundle` run `brew update` first; `upgrade` without names upgrades everything. A Brewfile is Ruby that brew runs as that user: staged and hash-checked like a script. Casks whose installer needs an admin password fail. Not in parallel tasks. Optional `timeout` |
+| Update Installomator | `{"update": "installomator", "report": "installomator"}` | Asks GitHub for Installomator's latest release; if it is newer than the installed script (or none is installed), downloads the pkg, checks it against the sha256 GitHub publishes for the asset and the signer team `vendors.installomator.teamID`, and installs it. Schedule weekly |
+| Notify | `{"notify": {"title": "…", "message": "…", "subtitle": "…"}}` | Tries `vendors.notify.order`: Ratatoskr (`ratatoskr show --style banner --no-wait`, as root; its daemon finds the user), swiftDialog (`--notification`, in the user's session), `osascript display notification` (in the user's session; texts are passed as arguments, never as script code). Each tool is trust- and signature-checked. Texts may not start with `-`. Without a logged-in user only Ratatoskr can try; add `if.userLoggedIn`. `"style": "loginwindow"` asks Ratatoskr for a notice on the login window (Ratatoskr only; still a spike there). `{"notify": {"workflow": "macos-update"}}` runs `ratatoskr trigger <id>`: texts, deadline, escalation and buttons come from that Ratatoskr workflow |
+| Restart service | `{"service": "restart", "label": "com.vendor.proxy", "domain": "system", "report": "proxyRestarted"}` | `launchctl kickstart -k`. `domain: "user"` restarts the job in the console user's GUI session. Labels are reverse-DNS names; `com.apple.*` and ddm+'s own jobs are refused. `validate` warns without a task `limit`. `report` receives the restart time. For a vendor's own repair script use a script action instead |
+| Collect facts | `{"collect": "accounts"}`, `{"collect": "sso"}`, `{"collect": "updates"}`, `{"collect": "kerberos"}` | Other kinds, default prefixes `acct`, `sso`, `upd`, `krb`. **accounts** (console user): `_user`, `_passwordAgeDays`, `_failedLogins`, `_lastFailedLogin` (from `dscl accountPolicyData`), `_secureToken`. **sso** (Platform SSO, `app-sso platform -s` in the user's session): `_registered`, `_extension`, `_loginType`, `_userState`, `_lastLogin`, `_tokenExpires`, `_tokenExpired`; keys, certificates and tokens are never stored. **updates** (`softwareupdate --list`, can take minutes; `validate` warns below 6h): `_count`, `_titles`, `_recommended`, `_restart`, `_major` (new major version or `no`), `_osVersion`. **kerberos** (`klist -A`, user session): `_proxy` (pac/manual/none), `_realms`, `_state` (valid/expired/none), `_expires`. **packages** (`pkg`, C11): `_brew` (prefix or missing), `_brewOwner`, `_formulae`, `_casks` (counts from Cellar/Caskroom), `_outdated`, `_outdatedNames` (`brew outdated` as the owner), `_npmGlobal`, `_npmPackages` (name@version from the global node_modules folders of Homebrew's node, /usr/local and `~/.npm-global`; project folders are not searched), `_vscodeExtensions` (console user). **enforcement** (`enf`, C5): the DDM software update deadline: `_state` (none/pending/past due/installed), `_version`, `_deadline` (ISO 8601), `_deadlineText` (local, e.g. "Sun 10 Jan 2027, 18:00"), `_daysLeft` (negative when past due), `_pastDueDeadline` (the padded install time after a missed deadline), `_source`. Read from softwareupdated's root-owned state (`/var/db/softwareupdate/SoftwareUpdateDDMStatePersistence.plist`); without root from `/var/log/install.log`, marked `install.log (unverified)` because any process can add lines there |
+| Collect management info | `{"collect": "management", "prefix": "mgmt"}` | Writes report values `<prefix>_collected`, `_mdmEnrolled` (userApproved/yes/no), `_mdmADE`, `_mdmServer` (host), `_mdmReachable`, `_jamfBinary` (trusted/untrusted/missing), `_jamfVersion` (Jamf.app), `_jamfServer` (from the Jamf settings), `_jamfServerMatch` (Jamf settings vs. MDM enrollment), `_jamfCheckIn` (check-in daemon loaded). Runs no vendor command. Schedule it weekly: new interval tasks run at the first pass, so it also runs right after installation |
+| Watchdog | `{"watchdog": "jamf", "maxRuntime": "2h", "verbs": ["policy"], "children": false, "grace": "30s", "report": "jamfRunsEnded"}` | Ends root processes of the configured jamf binary running longer than `maxRuntime`: SIGTERM, then SIGKILL after `grace`. The PID's start time is checked again before each signal. `verbs` limits it to runs like `jamf policy …`; `children` also ends what the run started (off by default: an installer stopped half-way can break software). `report` receives the number ended. Schedule it, e.g. `"when": {"every": "5m"}` |
+| If | `{"if": {"screenUnlocked": true, "value": {"report": "values.diskFreeGB", "lessThan": 10}}, "then": […], "else": […]}` | Branches when the task reaches it, unlike the task's `if`, which waits. The test takes the condition keys above plus `value` (a report value test like `valueMatches`; values set by earlier actions of the same run count) and `internet` (below). `app`, `kerberos`, `proxy`, `file`, `tolerate` (see "Tests in `if` actions"). Either list may be empty, not both; up to 3 levels deep. A failure inside a branch stops the task |
+
+## Reports
+
+```json
+"reports": {
+  "include": ["health", "tasks", "failures"],
+  "tasks": ["monday-updates"],
+  "values": [
+    { "key": "diskFreeGB", "script": "payloads/disk-free.sh", "every": "1h" },
+    { "script": "payloads/ea-filevault.sh", "every": "6h", "as": "root" }
+  ]
+}
+```
+
+- `include`: built-in sections (default all three). `tasks`: which tasks appear in the `tasks` section (default all).
+- `values`: scripts that produce report values, run on their own schedule (as internal tasks named `report.<key>`,
+  visible in `ddmplus tasks`, not in the history). A value without `key` gets a placeholder number in list order
+  (`"1"`, `"2"`, …); `validate` warns because reordering renumbers it. Values that no longer appear in the
+  configuration are dropped from the report.
+
+The report is `/Library/Application Support/ddmplus/report.json`, root-owned, 0644, rewritten only when its content
+changes:
+
+```json
+{
+  "generated": "2026-12-23T09:14:03Z",
+  "health": { "version": "0.2.0", "configOrigin": "ddm", "configSHA256": "e2be…", "lastRun": "…", "lastResult": "succeeded" },
+  "tasks": { "monday-updates": { "status": "succeeded", "at": "…" }, "welcome": { "status": "pending", "waitingFor": "the screen to unlock" } },
+  "failures": { "count": 0, "tasks": [] },
+  "values": { "diskFreeGB": "54", "1": "FileVault is On.", "lastInventory": "…" }
+}
+```
+
+Report paths (for `report get`, `valueMatches` and carriers): `health.<field>`, `failures.count`,
+`tasks.<id>.status`, `values.<key>`.
+
+## Getting values into the MDM
+
+| MDM | Carrier | Command |
+|---|---|---|
+| Jamf Pro | Extension attribute (script type), runs at every inventory update | `ddmplus carrier jamf-ea values.diskFreeGB` |
+| Intune | Custom attribute for macOS (data type String) | `ddmplus carrier intune-attribute health.lastResult` |
+| Intune | Custom compliance: discovery script + rules JSON | `ddmplus carrier intune-compliance health.lastResult failures.count` and `ddmplus carrier intune-compliance-rules …` (edit the operands) |
+
+The generated scripts read report.json with `plutil` only. When an inventory update is sent is up to the admin: add
+`{"jamf": "recon"}` to the tasks that should report right away.
+
+## Files on the Mac
+
+| Path | Mode | Content |
+|---|---|---|
+| `/Library/Application Support/ddmplus/report.json` | 0644 | What carriers read |
+| `/Library/Application Support/ddmplus/state.json` | 0644 | Scheduler state (no secrets; readable for `ddmplus tasks`) |
+| `/Library/Application Support/ddmplus/history.json` | 0644 | Last 2000 task runs, short notes only |
+| `/Library/Application Support/ddmplus/staging/` | 0711 | Staged payload copies, removed after use |
+| `/var/log/ddmplus.log`, `.jsonl` | root:admin 0640 | Full log including script output |
+
+## Ending stuck jamf runs by hand
+
+`sudo ddmplus watchdog` lists the jamf processes with their runtime. `sudo ddmplus watchdog --max 2h --verb policy
+--dry-run` shows what would be ended; without `--dry-run` it ends them (same rules as the watchdog action;
+`--children`, `--grace 30s`). The jamf path comes from the configuration, else the default.
+
+## Helpdesk pause
+A user can pause all ddm+ tasks for a while with a code from the helpdesk, e.g. while a policy run gets in the way of
+a presentation. It is off until `HelpdeskMaxPause` is set (e.g. `"4h"`).
+
+- Each Mac has its own random key, `/Library/Application Support/ddmplus/helpdesk.key` (root only, 0600), created by
+  the agent. Escrow it like a LAPS password with an inventory script running as root, e.g. a Jamf extension attribute:
+  `echo "<result>$(/usr/local/ddmplus/bin/ddmplus helpdeskKey)</result>"`.
+- The helpdesk opens **Tools › Helpdesk Code…** in ddm+ Composer, pastes the Mac's key, picks the minutes and reads out
+  the 8-digit code.
+- The user runs `ddmplus pause 30 12345678`. The code is valid for up to 15 minutes, only for those minutes, and only
+  once. After 5 wrong codes in an hour, codes are refused for the rest of the hour. `ddmplus resume` ends the pause.
+  As root, `ddmplus pause <minutes>` needs no code.
+- While paused, no task runs (events seen during the pause don't fire afterwards), and the report shows
+  `health.pausedUntil`. Requests go through `/Library/Application Support/ddmplus/requests` (root-owned, 1733: users
+  can drop a file but not list or remove others').
+
+## ddm+ Composer
+
+`make composer-run` builds a macOS app that drafts config.json: a task table with a filter, each task's flow (trigger,
+wait-until, actions, if/then/else as two columns), a graph of task dependencies (green after succeeded, red after
+failed), and an inspector. Every change is checked with the same loader and validator the agent uses; the status bar
+says whether ddm+ would accept it. Export writes the zip and both DDM declarations (like `/usr/local/ddmplus/share/Scripts/make-ddm-bundle.sh`).
+Save the document as `config.json` in the bundle folder so payload paths resolve.
+
+- Columns of the task table sort on click; this only changes the view (column # is the order in config.json).
+- Right-click an action in the flow (or press Delete) to move, duplicate or delete it; right-click a card in the
+  graph to duplicate, disable or delete the task.
+- **Add Task › From Examples…** (or Tools) adds single tasks from the example bundle, with what each one needs.
+- **Detect Vendors on This Mac…** (Configuration view, or Tools) reads paths, team IDs and versions of jamf,
+  Ratatoskr, swiftDialog and Installomator and writes them into `vendors`. Installomator's team ID is not guessed.
+- The notify inspector shows the texts with placeholders filled in; **Show on This Mac** shows them as you, in the
+  configured order, without installing anything.
+- **File › Open Configuration Delivered by DDM** opens a copy of the config.json macOS keeps for the declaration
+  (when that folder is readable without root; otherwise it says how to copy it).
+- **Tools › Helpdesk Code…** makes pause codes (see [Helpdesk pause](#helpdesk-pause)).
+
+## Internet test (`if.internet`)
+
+For "connected, but the user's traffic doesn't get out" (a proxy, network or DNS extension that didn't load; a PAC
+file whose Kerberos proxy login fails).
+
+```json
+{ "if": { "internet": "mdm" }, "then": [ … ], "else": [ … ] }
+{ "if": { "internet": { "url": "mdm", "as": "user", "settle": "10s", "tries": 2, "timeout": "10s", "expect": [], "report": "internetCheck" } }, … }
+```
+
+| Key | Default | Meaning |
+|---|---|---|
+| `url` | `mdm` | `mdm`: the host of the MDM server in this Mac's enrollment (`profiles status -type enrollment`; works for Jamf, Intune and others). Or an `https://` URL. A vendor's own test page can answer while all other traffic fails, so the MDM server is the better target |
+| `as` | `user` | `user`: ddm+ starts itself in the console user's session (`ddmplus connectivity`), so the system proxy settings, the PAC file, the user's Kerberos ticket and the network/DNS extensions apply as for the user's apps. Falls back to root when nobody is logged in. `root`: from the agent itself |
+| `settle` | `10s` | Wait before each try (a new network needs a moment), at most 2m |
+| `tries` | `2` | 1–5 |
+| `timeout` | `10s` | Per try, 1s–1m |
+| `expect` | any | HTTP statuses that count as working. Default: any answer except the proxy errors 407, 502, 503, 504 |
+| `report` | | Report key that receives the last result, e.g. `ok: HTTP 403 in 42 ms (as user)` or `failed: timed out (as user, 2 tries)` |
+
+Example (also in `Examples/ddm-bundle`): on every network change or wake, test; if it fails, restart the proxy job
+once, test again, report and, if still broken, ask the user to restart. `limit.atMostEvery` keeps it from looping.
+
+`ddmplus connectivity [--url mdm|https://…] [--timeout 10s] [--root] [--verbose]` runs the same check by hand (exit 0 =
+working). It prints the account and the proxy path it used (`direct`, `PAC <url>`, `proxy host:port`); with sudo it tests
+in the console user's session like the agent, `--root` tests root's own path. `--verbose` adds the MDM server, the
+request, the system's error text and the rule: any HTTP answer counts except 407, 502, 503 and 504 (a 302 to a login page
+or a 403 means the server answered). A check with `expect` uses only those status codes.
+`ddmplus collect management|accounts|sso|updates|kerberos|enforcement|packages [user]` prints what the collect action would write.
+
+## Tests in `if` actions
+
+| Test | Example | Notes |
+|---|---|---|
+| `app` | `"/Applications/Company Portal.app"` or `{"path": "…", "minVersion": "5.2400", "teamID": "UBF8T346G9", "report": "companyPortal"}` | Installed, version from Info.plist at least `minVersion`, with `teamID` a valid signature of that team. `report` gets the version, `missing` or e.g. `5.1, needs ≥ 5.2400` |
+| `kerberos` | `true`, `"CORP.ACME.EXAMPLE"` or `{"realm": "…", "minRemaining": "30m", "report": "kerberos"}` | The console user holds a ticket-granting ticket (for the realm) valid at least `minRemaining` (`klist -A` in the user's session, C9). `report` gets `valid until …`, `expired …`, `expires soon …` or `none` |
+| `proxy` | `"pac"`, `"manual"`, `"none"` | The system proxy setup: auto-config URL or WPAD, fixed proxy, or none |
+| `file` | `{"path": "/Library/Preferences/com.acme.agent.plist", "key": "Server.URL", "equals": "https://agent.acme.example", "report": "agentServer"}` | A setting in a file. `format` json, plist, ini (also .cfg, .conf: `key = value`, `[section]` → `section.key`) or text, guessed from the extension. `key` is a dotted path (array items by number). Compare with `equals`, `notEquals`, `lessThan`, `greaterThan` or `matches` (regular expression; the only test for text files); with none the key only has to exist; `"exists": false` passes when the file or key is absent. Files over 1 MB are not read. `report` gets the value found (max 200 characters) or `missing`/`key missing`: report.json is readable by every user, so don't report secrets |
+| `package` | `{"npm": "chalk", "versions": ["5.6.1"], "report": "npmChalk"}`, `{"brew": "git", "minVersion": "2.47"}`, `{"cask": "firefox"}`, `{"vscode": "ms-python.python"}` | Installed, optionally in one of `versions` (exact) or at least `minVersion`. Read from files, nothing runs. Global npm packages only. `report` gets the version or `missing` |
+| `tolerate` | `{"failures": 3}` or `{"failures": 3, "within": "1d"}` | With any test above: the else branch runs only on the 3rd failure in a row (or the 3rd within a day). Below that neither branch runs and the step shows `tolerated 1 of 3`. After the else branch ran, counting starts again |
+
+Several tests in one `if` must all hold.

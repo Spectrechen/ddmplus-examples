@@ -1,0 +1,46 @@
+{
+  "id": "npm-compromised",
+  "name": "Known-compromised npm packages",
+  "when": {
+    "every": "6h",
+    "events": [
+      "login"
+    ]
+  },
+  "actions": [
+    {
+      "if": {
+        "package": {
+          "npm": "chalk",
+          "versions": [
+            "5.6.1"
+          ],
+          "report": "npmChalk"
+        }
+      },
+      "then": [
+        {
+          "report": "npmCompromised",
+          "value": "chalk {now}"
+        }
+      ]
+    },
+    {
+      "if": {
+        "package": {
+          "npm": "debug",
+          "versions": [
+            "4.4.2"
+          ],
+          "report": "npmDebug"
+        }
+      },
+      "then": [
+        {
+          "report": "npmCompromised",
+          "value": "debug {now}"
+        }
+      ]
+    }
+  ]
+}

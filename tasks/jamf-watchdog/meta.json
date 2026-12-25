@@ -1,0 +1,17 @@
+{
+  "summary": "Ends jamf policy runs that have been running for more than 2 hours, so a hung policy doesn't block later ones.",
+  "tags": [
+    "jamf",
+    "maintenance"
+  ],
+  "mdm": [
+    "jamf"
+  ],
+  "needs": [
+    "jamf"
+  ],
+  "minVersion": "0.7.0",
+  "status": "validated",
+  "sources": [],
+  "author": "Spectrechen"
+}

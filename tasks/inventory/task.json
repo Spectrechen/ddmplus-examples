@@ -1,0 +1,26 @@
+{
+  "id": "inventory",
+  "name": "Inventory every 4 hours",
+  "when": {
+    "every": "4h",
+    "jitter": "30m",
+    "events": [
+      "networkChange"
+    ]
+  },
+  "if": {
+    "network": "reachable"
+  },
+  "limit": {
+    "atMostEvery": "1h"
+  },
+  "actions": [
+    {
+      "jamf": "recon"
+    },
+    {
+      "report": "lastInventory",
+      "value": "{now}"
+    }
+  ]
+}

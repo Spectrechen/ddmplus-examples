@@ -1,0 +1,66 @@
+{
+  "id": "proxy-heal",
+  "name": "Repair the proxy when the network changes",
+  "when": {
+    "events": [
+      "networkChange",
+      "wake"
+    ]
+  },
+  "if": {
+    "userLoggedIn": true
+  },
+  "limit": {
+    "atMostEvery": "30m"
+  },
+  "actions": [
+    {
+      "if": {
+        "internet": {
+          "url": "mdm",
+          "report": "internetCheck"
+        }
+      },
+      "then": [
+        {
+          "report": "proxyState",
+          "value": "ok {now}"
+        }
+      ],
+      "else": [
+        {
+          "service": "restart",
+          "label": "com.example.proxy-agent",
+          "report": "proxyRestarted"
+        },
+        {
+          "if": {
+            "internet": {
+              "url": "mdm",
+              "settle": "15s",
+              "report": "internetCheck"
+            }
+          },
+          "then": [
+            {
+              "report": "proxyState",
+              "value": "repaired {now}"
+            }
+          ],
+          "else": [
+            {
+              "report": "proxyState",
+              "value": "still broken {now}"
+            },
+            {
+              "notify": {
+                "title": "Internet not working",
+                "message": "Please restart your Mac. IT has been informed."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "summary": "Leaves a welcome note on each user's desktop once, at their first login after the task arrives.",
+  "tags": [
+    "onboarding",
+    "user"
+  ],
+  "mdm": [
+    "any"
+  ],
+  "needs": [],
+  "minVersion": "0.7.0",
+  "status": "validated",
+  "sources": [],
+  "author": "Spectrechen"
+}

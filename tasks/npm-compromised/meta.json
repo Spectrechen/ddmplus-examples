@@ -1,0 +1,16 @@
+{
+  "summary": "Looks for globally installed npm packages in versions known to be compromised and reports them.",
+  "tags": [
+    "security",
+    "npm",
+    "developer"
+  ],
+  "mdm": [
+    "any"
+  ],
+  "needs": [],
+  "minVersion": "0.7.0",
+  "status": "validated",
+  "sources": [],
+  "author": "Spectrechen"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "welcome",
+  "name": "Welcome note for each user",
+  "when": {
+    "events": [
+      "login"
+    ]
+  },
+  "if": {
+    "screenUnlocked": true
+  },
+  "limit": {
+    "once": "perUser"
+  },
+  "actions": [
+    {
+      "script": "payloads/welcome.sh",
+      "as": "user"
+    }
+  ]
+}

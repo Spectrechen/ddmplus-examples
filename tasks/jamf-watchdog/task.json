@@ -1,0 +1,17 @@
+{
+  "id": "jamf-watchdog",
+  "name": "End jamf policy runs stuck for over 2 hours",
+  "when": {
+    "every": "5m"
+  },
+  "actions": [
+    {
+      "watchdog": "jamf",
+      "maxRuntime": "2h",
+      "verbs": [
+        "policy"
+      ],
+      "report": "jamfRunsEnded"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "summary": "Sends a Jamf inventory update every 4 hours (spread over 30 minutes per Mac) and when the network changes, once the Mac is online.",
+  "tags": [
+    "inventory",
+    "jamf"
+  ],
+  "mdm": [
+    "jamf"
+  ],
+  "needs": [
+    "jamf"
+  ],
+  "minVersion": "0.7.0",
+  "status": "validated",
+  "sources": [],
+  "author": "Spectrechen"
+}

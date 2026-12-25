@@ -1,0 +1,16 @@
+{
+  "summary": "After a network change or wake, checks whether HTTPS reaches the MDM server from the user's session; if not, restarts a proxy agent, checks again and asks the user to restart if it is still broken.",
+  "tags": [
+    "network",
+    "proxy",
+    "self-healing"
+  ],
+  "mdm": [
+    "any"
+  ],
+  "needs": [],
+  "minVersion": "0.7.0",
+  "status": "validated",
+  "sources": [],
+  "author": "Spectrechen"
+}

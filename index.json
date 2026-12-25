@@ -1,0 +1,112 @@
+{
+  "formatVersion": 1,
+  "tasks": [
+    {
+      "id": "inventory",
+      "name": "Inventory every 4 hours",
+      "summary": "Sends a Jamf inventory update every 4 hours (spread over 30 minutes per Mac) and when the network changes, once the Mac is online.",
+      "tags": [
+        "inventory",
+        "jamf"
+      ],
+      "mdm": [
+        "jamf"
+      ],
+      "needs": [
+        "jamf"
+      ],
+      "minVersion": "0.7.0",
+      "status": "validated",
+      "files": {
+        "README.md": "e0e8b6076b1e60e726f27846c45467a2fc8f48a1ce4d3363e87181455588dcad",
+        "meta.json": "66e0376d18461854f8b034c9a8651f749b2d530ce7dae1ed26f3f9bab0940794",
+        "task.json": "7b4468724e0396043f24ac652c35c0dc58e1ee63a70652e2ddbb3f5cd6d1ff11"
+      }
+    },
+    {
+      "id": "jamf-watchdog",
+      "name": "End jamf policy runs stuck for over 2 hours",
+      "summary": "Ends jamf policy runs that have been running for more than 2 hours, so a hung policy doesn't block later ones.",
+      "tags": [
+        "jamf",
+        "maintenance"
+      ],
+      "mdm": [
+        "jamf"
+      ],
+      "needs": [
+        "jamf"
+      ],
+      "minVersion": "0.7.0",
+      "status": "validated",
+      "files": {
+        "README.md": "9d113754a3261f4b376abea87601f781d33a87d19f3bdb8b9b87620b6e4f5f80",
+        "meta.json": "0e5756e6d3a520403bd2d14fae014fa8eda4acaf948c974df5a67a6f8ec1074f",
+        "task.json": "7802e1be203e8f5098cdd1a6db8f9e4d70ac2f627ed60b41a711a56f3fbfc47a"
+      }
+    },
+    {
+      "id": "npm-compromised",
+      "name": "Known-compromised npm packages",
+      "summary": "Looks for globally installed npm packages in versions known to be compromised and reports them.",
+      "tags": [
+        "security",
+        "npm",
+        "developer"
+      ],
+      "mdm": [
+        "any"
+      ],
+      "needs": [],
+      "minVersion": "0.7.0",
+      "status": "validated",
+      "files": {
+        "README.md": "dde034f52c24bb37a1998f4cf528dac388943bf5cbe15e1c92eeb7484809c7da",
+        "meta.json": "23e1ba267cc39c5c13aa125f5481873d1122ae69e32600c81b401a7bf94b728c",
+        "task.json": "c16faf0b9710cd7b9a91ed0603a19b2fb4241fd37cf67d18b57dc785104541ca"
+      }
+    },
+    {
+      "id": "proxy-heal",
+      "name": "Repair the proxy when the network changes",
+      "summary": "After a network change or wake, checks whether HTTPS reaches the MDM server from the user's session; if not, restarts a proxy agent, checks again and asks the user to restart if it is still broken.",
+      "tags": [
+        "network",
+        "proxy",
+        "self-healing"
+      ],
+      "mdm": [
+        "any"
+      ],
+      "needs": [],
+      "minVersion": "0.7.0",
+      "status": "validated",
+      "files": {
+        "README.md": "a033d486c52ca361880f04367d434a78e979365b00f9e44c2937a33fcb0cef38",
+        "meta.json": "845050be744a89327106686cf812b50b7004f5227c211b55e2bf52ec27436795",
+        "task.json": "70ca9cea83c90c0cae8230eeac59b68352e71be9dc167eff6f7d50c5b27b44bc"
+      }
+    },
+    {
+      "id": "welcome",
+      "name": "Welcome note for each user",
+      "summary": "Leaves a welcome note on each user's desktop once, at their first login after the task arrives.",
+      "tags": [
+        "onboarding",
+        "user"
+      ],
+      "mdm": [
+        "any"
+      ],
+      "needs": [],
+      "minVersion": "0.7.0",
+      "status": "validated",
+      "files": {
+        "README.md": "98e5bc848424e394108a74d02a1d0fc8a731d71cd73ffa4699b005eb3faaf691",
+        "meta.json": "e2e7ea45fa8c7f73baee54e90786a4d607178df309e8406a348459371088f877",
+        "payloads/welcome.sh": "9803a6d804c2bae02f5168f84ce90c747cfd2c6b69e1f142c15f0410d9e5049e",
+        "task.json": "2b46b58101034a25550dbc112399e8ded6b766b5f8f53b0fc3f3576f0e13fe0b"
+      }
+    }
+  ]
+}
