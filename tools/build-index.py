@@ -43,8 +43,8 @@ def check(folder):
     for key in ("summary", "minVersion", "status"):
         if not isinstance(meta.get(key), str) or not meta.get(key):
             errors.append(f"{where}: meta.json needs '{key}'")
-    if meta.get("status") not in ("validated", "tested"):
-        errors.append(f"{where}: status must be 'validated' or 'tested'")
+    if meta.get("status") not in ("draft", "validated", "tested"):
+        errors.append(f"{where}: status must be 'draft', 'validated' or 'tested'")
     if meta.get("status") == "tested" and not meta.get("testedOn"):
         errors.append(f"{where}: a tested example says where (testedOn)")
     referenced = set(re.findall(r"payloads/[A-Za-z0-9._-]+", json.dumps(task)))

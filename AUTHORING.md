@@ -1,0 +1,38 @@
+# Writing examples (guide for authors, including AI agents)
+
+This guide is for anyone filling this repository with examples, for instance a Claude session working from the cloud
+without a Mac. Read [CONTRIBUTING.md](CONTRIBUTING.md) (rules, folder layout) and [docs/CONFIG.md](docs/CONFIG.md)
+(the task format, with every trigger, condition, test and action) first. The existing folders in `tasks/` show the
+style.
+
+## Goal
+
+Examples a Mac administrator can take as they are or with small changes: real, common problems on managed Macs
+(Jamf Pro, Intune or any MDM), solved with ddm+ tasks. Good examples:
+
+- Use typed actions where they exist (`jamf`, `collect`, `if` tests, `notify`, `patch`, `brew`, `service`,
+  `watchdog`, report values) and scripts only where nothing typed fits.
+- Report what they found (`report` keys) so the MDM can show it, and tell the user only when the user can do something.
+- Are calm: sensible `limit`, `if` conditions (user logged in, network, power) and spread (`jitter`).
+- Explain in README.md what to change (labels, texts, thresholds).
+
+## How to work
+
+1. Research problems first, from public sources only: Apple Platform Deployment and Apple developer documentation,
+   Apple's device-management schema, Jamf and Microsoft Learn documentation, public security advisories, and
+   openly licensed admin projects on GitHub. Write the links into `sources`. Don't copy code you can't licence; never
+   decompile or copy from vendor agents; don't paste forum posts.
+2. Write each task by the rules of docs/CONFIG.md. If the format can't express something, say so in the pull request
+   instead of inventing keys: ddm+ refuses unknown keys.
+3. Set `"status": "draft"` and `"minVersion": "0.7.0"`.
+4. Run `python3 tools/build-index.py`; it must pass. Commit `index.json` too.
+5. Open a pull request per batch of at most 5 related examples, on a branch, never pushing to main. In the pull
+   request list each example with one line, its sources, and anything you were unsure about.
+
+## Ideas to look into
+
+Security and compliance reporting (FileVault, firewall, Gatekeeper, SIP, screen lock, local admin accounts),
+update hygiene (app updates with Installomator labels, update deadlines, reminders), network and proxy health,
+certificate and Kerberos/SSO expiry, disk and battery health, onboarding and offboarding steps, developer machines
+(Homebrew, npm, Xcode tools), MDM agent health (check-in, inventory age, stuck runs), printers and shared devices.
+Check `tasks/` and open pull requests first so you don't write what already exists.

@@ -13,7 +13,7 @@
    | `mdm` | `["any"]` or the MDMs it needs, e.g. `["jamf"]`, `["intune"]` |
    | `needs` | Tools besides ddm+, e.g. `jamf`, `installomator`, `swiftDialog`, `ratatoskr`, `homebrew` |
    | `minVersion` | Lowest ddm+ version that understands the task |
-   | `status` | `validated` or `tested`; add `testedOn` (e.g. "macOS 26.2, Jamf Pro 11.x, 2026-12-28") for `tested` |
+   | `status` | `draft` (not yet checked by ddm+), `validated` (passes `ddmplus validate`) or `tested` (ran on a real Mac; add `testedOn`, e.g. "macOS 26.2, Jamf Pro 11.x, 2026-12-28") |
    | `sources` | Public pages the task is based on (vendor documentation, Apple docs, advisories) |
    | `author` | GitHub user name |
 
@@ -29,5 +29,6 @@
   `com.example.*` and the `{brand}` / `{helpdesk}` placeholders.
 - **Safe by default.** Prefer typed actions over scripts. Scripts run as root unless `"as": "user"`; keep them short,
   readable, `set -eu`, without downloads from the internet.
-- **Honest status.** An example that only passes validation is `validated`, never `tested`.
+- **Honest status.** Without ddm+ to check it, an example is `draft`. Only the maintainer sets `validated` (after
+  `tools/validate.sh`) or `tested`.
 - Changes come as pull requests; the maintainer reviews every one.
