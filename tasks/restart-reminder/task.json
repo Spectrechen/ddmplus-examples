@@ -1,0 +1,42 @@
+{
+  "id": "restart-reminder",
+  "name": "Ask for a restart after two weeks",
+  "when": {
+    "calendar": [
+      {
+        "weekday": [
+          "mon",
+          "thu"
+        ],
+        "time": "10:00"
+      }
+    ],
+    "jitter": "1h"
+  },
+  "if": {
+    "screenUnlocked": true
+  },
+  "actions": [
+    {
+      "script": "payloads/restart-reminder.sh",
+      "timeout": "1m",
+      "report": "uptimeDays"
+    },
+    {
+      "if": {
+        "value": {
+          "report": "values.uptimeDays",
+          "greaterThan": 13
+        }
+      },
+      "then": [
+        {
+          "notify": {
+            "title": "Please restart your Mac",
+            "message": "Your Mac has been running for {value:uptimeDays} days. Please save your work and restart it when it suits you today."
+          }
+        }
+      ]
+    }
+  ]
+}

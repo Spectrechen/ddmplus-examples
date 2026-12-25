@@ -1,0 +1,18 @@
+{
+  "summary": "Looks for Apple software updates once a week, reports them and points the user to System Settings if there are any.",
+  "tags": [
+    "updates",
+    "compliance"
+  ],
+  "mdm": [
+    "any"
+  ],
+  "needs": [],
+  "minVersion": "0.7.0",
+  "status": "draft",
+  "sources": [
+    "https://support.apple.com/en-au/guide/deployment/depd30715cbb/web",
+    "https://support.apple.com/101906"
+  ],
+  "author": "Spectrechen"
+}

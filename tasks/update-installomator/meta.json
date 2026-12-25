@@ -1,0 +1,19 @@
+{
+  "summary": "Installs Installomator or updates it to the latest release once a week, so its download addresses and labels stay current.",
+  "tags": [
+    "updates",
+    "apps",
+    "installomator"
+  ],
+  "mdm": [
+    "any"
+  ],
+  "needs": [],
+  "minVersion": "0.7.0",
+  "status": "draft",
+  "sources": [
+    "https://github.com/Installomator/Installomator/releases",
+    "https://github.com/Installomator/Installomator/wiki"
+  ],
+  "author": "Spectrechen"
+}

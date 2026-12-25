@@ -1,0 +1,84 @@
+{
+  "id": "update-apps-weekly",
+  "name": "Update common apps once a week",
+  "when": {
+    "calendar": [
+      {
+        "weekday": "wed",
+        "time": "12:00"
+      }
+    ],
+    "jitter": "2h"
+  },
+  "if": {
+    "network": "reachable",
+    "onACPower": true,
+    "screenUnlocked": true
+  },
+  "actions": [
+    {
+      "if": {
+        "app": "/Applications/Google Chrome.app"
+      },
+      "then": [
+        {
+          "patch": [
+            "googlechromepkg"
+          ],
+          "notify": "silent",
+          "blocking": "prompt_user",
+          "promptTimeout": "1h",
+          "report": "patchChrome"
+        }
+      ]
+    },
+    {
+      "if": {
+        "app": "/Applications/Firefox.app"
+      },
+      "then": [
+        {
+          "patch": [
+            "firefoxpkg"
+          ],
+          "notify": "silent",
+          "blocking": "prompt_user",
+          "promptTimeout": "1h",
+          "report": "patchFirefox"
+        }
+      ]
+    },
+    {
+      "if": {
+        "app": "/Applications/Slack.app"
+      },
+      "then": [
+        {
+          "patch": [
+            "slack"
+          ],
+          "notify": "silent",
+          "blocking": "prompt_user",
+          "promptTimeout": "1h",
+          "report": "patchSlack"
+        }
+      ]
+    },
+    {
+      "if": {
+        "app": "/Applications/zoom.us.app"
+      },
+      "then": [
+        {
+          "patch": [
+            "zoom"
+          ],
+          "notify": "silent",
+          "blocking": "prompt_user",
+          "promptTimeout": "1h",
+          "report": "patchZoom"
+        }
+      ]
+    }
+  ]
+}

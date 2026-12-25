@@ -1,0 +1,29 @@
+{
+  "id": "update-installomator",
+  "name": "Keep Installomator up to date",
+  "when": {
+    "calendar": [
+      {
+        "weekday": "mon",
+        "time": "11:00"
+      }
+    ],
+    "jitter": "4h"
+  },
+  "if": {
+    "network": {
+      "host": "github.com",
+      "port": 443
+    }
+  },
+  "retries": {
+    "count": 2,
+    "after": "4h"
+  },
+  "actions": [
+    {
+      "update": "installomator",
+      "report": "installomator"
+    }
+  ]
+}

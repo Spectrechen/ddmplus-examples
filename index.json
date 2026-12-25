@@ -88,6 +88,113 @@
       }
     },
     {
+      "id": "restart-reminder",
+      "name": "Ask for a restart after two weeks",
+      "summary": "Reports how many days ago the Mac was started and, on Mondays and Thursdays, asks the user to restart once it has been running for 14 days or more.",
+      "tags": [
+        "maintenance",
+        "updates",
+        "user"
+      ],
+      "mdm": [
+        "any"
+      ],
+      "needs": [],
+      "minVersion": "0.7.0",
+      "status": "draft",
+      "files": {
+        "README.md": "275060ae389881523b52a4131ba71a38dc1d83754c9d8e81e3f603b2d1441b3c",
+        "meta.json": "5e32033d7c29997bd708399c3ca11e9fd335c44c7cfe0f819b66d12f9911f975",
+        "payloads/restart-reminder.sh": "e055f71f7feb554cd6487d9828becc199c15670a50797a2009276224f4a62af0",
+        "task.json": "5523709779ee944bf5796f5b33fab21e17354b88b79d088a8c254d35b2387525"
+      }
+    },
+    {
+      "id": "software-update-status",
+      "name": "Report available Apple updates",
+      "summary": "Looks for Apple software updates once a week, reports them and points the user to System Settings if there are any.",
+      "tags": [
+        "updates",
+        "compliance"
+      ],
+      "mdm": [
+        "any"
+      ],
+      "needs": [],
+      "minVersion": "0.7.0",
+      "status": "draft",
+      "files": {
+        "README.md": "48bd01ddef66853dd299b0b53a8d061bbd0a3c231bdaa5579e9dfe9fdeffd0d1",
+        "meta.json": "aa2a17744eab5b23bf0823757664ea2f46d85a8442caef40a7e60484e1f8cb97",
+        "task.json": "f5a629abab19400f1ced3fa4b4a8aa328542876d447ab74abe388659ea2c0b61"
+      }
+    },
+    {
+      "id": "update-apps-weekly",
+      "name": "Update common apps once a week",
+      "summary": "Updates Chrome, Firefox, Slack and Zoom with Installomator once a week, but only those that are installed. Asks before it closes an app that is in use.",
+      "tags": [
+        "updates",
+        "apps",
+        "installomator"
+      ],
+      "mdm": [
+        "any"
+      ],
+      "needs": [
+        "installomator"
+      ],
+      "minVersion": "0.7.0",
+      "status": "draft",
+      "files": {
+        "README.md": "af91de94b70d1ee610e83e89521f1b9a8a1e7546cd836cd20d1077885dd80b42",
+        "meta.json": "a22bca21888c8fe41f82809d81d3fbe38179bfa0468da2bbcc48505d2aff88a4",
+        "task.json": "0e645dc863050dc32719e10377d6a6ff4432970340eda20be61f005c915f49c0"
+      }
+    },
+    {
+      "id": "update-deadline-reminder",
+      "name": "Remind of the macOS update deadline",
+      "summary": "Reads the deadline of a macOS update enforced by the MDM (DDM), reports it and reminds the user once a day during the last days before it and when it has passed.",
+      "tags": [
+        "updates",
+        "compliance",
+        "user"
+      ],
+      "mdm": [
+        "any"
+      ],
+      "needs": [],
+      "minVersion": "0.7.0",
+      "status": "draft",
+      "files": {
+        "README.md": "1a07be240de5060e60664c3496437fdad0145618f3706dcf1c7b883618b137c9",
+        "meta.json": "5444aae2b6d27cac26826cd60dfeb4236988f0ac8c794c181648a412628a102a",
+        "task.json": "6bcef08ccdfb689a360ea1d67ee89ad72eced5d2678b1363e0f0227e61373dc8"
+      }
+    },
+    {
+      "id": "update-installomator",
+      "name": "Keep Installomator up to date",
+      "summary": "Installs Installomator or updates it to the latest release once a week, so its download addresses and labels stay current.",
+      "tags": [
+        "updates",
+        "apps",
+        "installomator"
+      ],
+      "mdm": [
+        "any"
+      ],
+      "needs": [],
+      "minVersion": "0.7.0",
+      "status": "draft",
+      "files": {
+        "README.md": "c841841b6851e0699d3498a0eb5c04d148c596a8807cd92a0533f48d67e357ff",
+        "meta.json": "a7176d6b054a11a50aca179af3cd3052f732cb8184204fee3bf743a9c50642ff",
+        "task.json": "a5fe2a271ecfb6fd2eda898d589e8613089bded76360b6a1de5cacc0db1792e1"
+      }
+    },
+    {
       "id": "welcome",
       "name": "Welcome note for each user",
       "summary": "Leaves a welcome note on each user's desktop once, at their first login after the task arrives.",
