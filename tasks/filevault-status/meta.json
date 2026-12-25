@@ -1,0 +1,20 @@
+{
+  "summary": "Reports the FileVault state once a day. If FileVault is set up but waits for the user to log out, asks the user to do that.",
+  "tags": [
+    "security",
+    "compliance",
+    "filevault"
+  ],
+  "mdm": [
+    "any"
+  ],
+  "needs": [],
+  "minVersion": "0.7.0",
+  "status": "draft",
+  "sources": [
+    "https://github.com/usnistgov/macos_security/blob/main/src/mscp/data/rules/system_settings/system_settings_filevault_enforce.yaml",
+    "https://github.com/usnistgov/macos_security/blob/main/src/mscp/data/rules/supplemental/supplemental_filevault.yaml",
+    "https://github.com/apple/device-management/blob/release/declarative/status/diskmanagement.filevault.enabled.yaml"
+  ],
+  "author": "Spectrechen"
+}

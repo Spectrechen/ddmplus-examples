@@ -1,0 +1,20 @@
+{
+  "summary": "Reports whether the MDM holds the Mac's bootstrap token, and whether the logged-in user has a secure token. Without the token, Macs with Apple silicon may need a user's password to install managed updates.",
+  "tags": [
+    "security",
+    "enrollment",
+    "updates"
+  ],
+  "mdm": [
+    "any"
+  ],
+  "needs": [],
+  "minVersion": "0.7.0",
+  "status": "draft",
+  "sources": [
+    "https://support.apple.com/guide/deployment/dep24dbdcf9e",
+    "https://learn.jamf.com/r/en-US/technical-articles/Manually_Leveraging_Apples_Bootstrap_Token_Functionality",
+    "https://kb.filewave.com/books/macos/page/bootstrap-token-management-on-macos"
+  ],
+  "author": "Spectrechen"
+}

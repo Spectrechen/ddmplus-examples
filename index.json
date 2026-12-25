@@ -2,6 +2,116 @@
   "formatVersion": 1,
   "tasks": [
     {
+      "id": "admin-accounts",
+      "name": "Report unexpected local admin accounts",
+      "summary": "Reports once a day which local accounts have administrator rights although they are not on your list of allowed admins.",
+      "tags": [
+        "security",
+        "compliance",
+        "accounts"
+      ],
+      "mdm": [
+        "any"
+      ],
+      "needs": [],
+      "minVersion": "0.7.0",
+      "status": "draft",
+      "files": {
+        "README.md": "b74c836c76f9fdddb2628574e15fef72ca2fb7526b14daafbac05e6b15571297",
+        "meta.json": "eb9ecf42986b9c02c4544b2b49ba883c5271f901c74bad39d2b5d86e1ad0fbb9",
+        "payloads/admin-accounts.sh": "ce63ac97d8b7db9737b2f979b8aebdf220426ea98591320d5cfcfdf50cda8b79",
+        "task.json": "1452887bdcbe9dc55040ab0d2cb9c574aa6abb06b5bd403ca6a2c98ba57e3e71"
+      }
+    },
+    {
+      "id": "bootstrap-token",
+      "name": "Report a missing bootstrap token",
+      "summary": "Reports whether the MDM holds the Mac's bootstrap token, and whether the logged-in user has a secure token. Without the token, Macs with Apple silicon may need a user's password to install managed updates.",
+      "tags": [
+        "security",
+        "enrollment",
+        "updates"
+      ],
+      "mdm": [
+        "any"
+      ],
+      "needs": [],
+      "minVersion": "0.7.0",
+      "status": "draft",
+      "files": {
+        "README.md": "f0ea68cee0b871b7a19d4771830577eda6f8342223f3885edeec4dc98c6ead86",
+        "meta.json": "de09258004755c9108e425453f3992b3a11ff1513d56bf3cc4d75088d92fd39e",
+        "payloads/bootstrap-token.sh": "c5973b876fe5f2b1c81eba2a6729ecbeba93d50df9b73d73ea50e57e9c78f291",
+        "task.json": "3f2488652a42a0ea03bca2028f837774fd2d6e1e26469d5f38e809a937bf41a1"
+      }
+    },
+    {
+      "id": "filevault-status",
+      "name": "Report FileVault and finish a pending activation",
+      "summary": "Reports the FileVault state once a day. If FileVault is set up but waits for the user to log out, asks the user to do that.",
+      "tags": [
+        "security",
+        "compliance",
+        "filevault"
+      ],
+      "mdm": [
+        "any"
+      ],
+      "needs": [],
+      "minVersion": "0.7.0",
+      "status": "draft",
+      "files": {
+        "README.md": "619f0984cd732d15b7bee241b488aca4413cc21304992effe4c1b1c7f05b078f",
+        "meta.json": "2986d3fbc7bcb49afcc7489c2d009e33f44a848493b92f5c2b9926c1007a2f1f",
+        "payloads/filevault-status.sh": "42d0aaa1f9b9608ee5fe68664f978e98c3f9fc67be63d00eb74e6c42b39c51f7",
+        "task.json": "2e87aca624b801a194ea5804618ea2abd7180903cb5f2b59e617a3381a717792"
+      }
+    },
+    {
+      "id": "firewall-status",
+      "name": "Report the application firewall",
+      "summary": "Reports once a day whether the application firewall and its stealth mode are on. It asks Apple's command line tool, because macOS 15 and later no longer keep these settings in a property list.",
+      "tags": [
+        "security",
+        "compliance",
+        "firewall"
+      ],
+      "mdm": [
+        "any"
+      ],
+      "needs": [],
+      "minVersion": "0.7.0",
+      "status": "draft",
+      "files": {
+        "README.md": "27b37b56ba2e264af3d827f84509b817480a0056630a597501ec803e5a9393cd",
+        "meta.json": "036d46440d4871c672e9b1fa8608deaa67089e07813beaf246b6ed9936e574aa",
+        "payloads/firewall-status.sh": "15794142f8aa51437a99cd8399bdaf87d58c6d21722369cd9d843fbaed0d14c9",
+        "task.json": "ad60ef3887e8f383464ce2618df1dbd6f999c84cd87fc2f761bc67de4416106c"
+      }
+    },
+    {
+      "id": "gatekeeper-sip-status",
+      "name": "Report Gatekeeper and System Integrity Protection",
+      "summary": "Reports once a day and after a restart whether Gatekeeper and System Integrity Protection (SIP) are on.",
+      "tags": [
+        "security",
+        "compliance",
+        "gatekeeper"
+      ],
+      "mdm": [
+        "any"
+      ],
+      "needs": [],
+      "minVersion": "0.7.0",
+      "status": "draft",
+      "files": {
+        "README.md": "58e5f8e9e63b3ccecb85b55259f5e680d7f69d764b08f8ce2625de5ef15d12dd",
+        "meta.json": "25cab690684819c93cf809d6b43673990a02c1c601632058eddbf1eaaba5e507",
+        "payloads/gatekeeper-sip-status.sh": "f44e98ea52f3a7cc89b458b4914f0f81c38821c4aecd69948c538b335c5e7568",
+        "task.json": "ba49c722f4b745c0a7209f42d835cf860c3d76f3a1adb770f35ac5b68ad086b9"
+      }
+    },
+    {
       "id": "inventory",
       "name": "Inventory every 4 hours",
       "summary": "Sends a Jamf inventory update every 4 hours (spread over 30 minutes per Mac) and when the network changes, once the Mac is online.",

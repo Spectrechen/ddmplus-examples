@@ -1,0 +1,28 @@
+{
+  "id": "gatekeeper-sip-status",
+  "name": "Report Gatekeeper and System Integrity Protection",
+  "when": {
+    "every": "1d",
+    "events": [
+      "startup"
+    ]
+  },
+  "actions": [
+    {
+      "script": "payloads/gatekeeper-sip-status.sh",
+      "parameters": [
+        "gatekeeper"
+      ],
+      "timeout": "1m",
+      "report": "gatekeeper"
+    },
+    {
+      "script": "payloads/gatekeeper-sip-status.sh",
+      "parameters": [
+        "sip"
+      ],
+      "timeout": "1m",
+      "report": "sip"
+    }
+  ]
+}
