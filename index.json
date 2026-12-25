@@ -46,6 +46,114 @@
       }
     },
     {
+      "id": "kerberos-ticket-reminder",
+      "name": "Remind of an expired Kerberos ticket",
+      "summary": "Checks every 2 hours in the company network whether the user has a valid Kerberos ticket, and asks them to sign in if it was missing twice in a row.",
+      "tags": [
+        "kerberos",
+        "sso",
+        "network"
+      ],
+      "mdm": [
+        "any"
+      ],
+      "needs": [],
+      "minVersion": "0.7.0",
+      "status": "draft",
+      "files": {
+        "README.md": "df4f677980d091e139540d097c973a2be3838e675b9778cf5abedb7e306e83e5",
+        "meta.json": "426afb30011cd5a551dd4ff01630044753a7fba0c45341102b29483e0536569e",
+        "task.json": "3a8008fe88e3f2e4b0ecaf09dba1f756491843289245f05554abe6abae7f5a11"
+      }
+    },
+    {
+      "id": "laptop-battery-health",
+      "name": "Report battery health",
+      "summary": "Reports the battery's condition, maximum capacity and cycle count once a week, so worn batteries can be replaced before users complain.",
+      "tags": [
+        "hardware",
+        "battery",
+        "inventory"
+      ],
+      "mdm": [
+        "any"
+      ],
+      "needs": [],
+      "minVersion": "0.7.0",
+      "status": "draft",
+      "files": {
+        "README.md": "06e5ec0c6e823edb0c480b06a366a4e8460af3b664db2312c0eddbdd85493a8e",
+        "meta.json": "f1a83a43047870868693a5c60cf79c945b44f61335306198d2a599cabddf5880",
+        "payloads/laptop-battery-health.sh": "2a733787ddd41f5a7feb99a7eedfc3204f68fc50ebf4589eddcf492ce12dc010",
+        "task.json": "b98cbc669fc1b2c768d97265c730d080ceae2933e44f71e03062011e73192a30"
+      }
+    },
+    {
+      "id": "low-disk-space",
+      "name": "Warn when the disk is almost full",
+      "summary": "Reports the free disk space once a day and asks the user to make room when less than 15 GB are left, before updates fail.",
+      "tags": [
+        "disk",
+        "maintenance",
+        "user"
+      ],
+      "mdm": [
+        "any"
+      ],
+      "needs": [],
+      "minVersion": "0.7.0",
+      "status": "draft",
+      "files": {
+        "README.md": "5cd1b33d90968766559a13d0e3335f20004e9cafbba54916c04550a4598dc331",
+        "meta.json": "a6f24df746a6c50e945011bd549bc8b56a0db3cd2a90613e640d25c54c863e6f",
+        "payloads/low-disk-space.sh": "7cf3c2d6d743cb5203ae77362c647ca77bfa836396d6cca1aac691ec3d3aea70",
+        "task.json": "6db6f0b3e1df54b5f3d3ccd259f00dea59d371263477dac8fc490fb4d264949a"
+      }
+    },
+    {
+      "id": "mdm-connection-health",
+      "name": "Check the connection to the MDM server",
+      "summary": "Reports once a day whether the MDM server answers, separately for the system and for the logged-in user, plus the state of the enrollment. The difference shows whether to look at the proxy, the sign-in or the network.",
+      "tags": [
+        "mdm",
+        "network",
+        "inventory"
+      ],
+      "mdm": [
+        "any"
+      ],
+      "needs": [],
+      "minVersion": "0.7.0",
+      "status": "draft",
+      "files": {
+        "README.md": "e9c7da6860130ab2bdb977cf6c891f7450ccf42c885ba035c46c44004bed45f3",
+        "meta.json": "6f182a8f1620e90cee3b408b30cc91ff0758f4a0efca7a5e84f85dc8f91dbca0",
+        "task.json": "22a82d55eed1f22b4c2fc0110638d5d25e28de5db84058c23fb68ecc03c6ae5c"
+      }
+    },
+    {
+      "id": "network-time-check",
+      "name": "Check the clock",
+      "summary": "Compares the Mac's clock with a time server once a day and reports the difference. From about 5 minutes on, Kerberos sign-in fails, often without a helpful message.",
+      "tags": [
+        "network",
+        "kerberos",
+        "compliance"
+      ],
+      "mdm": [
+        "any"
+      ],
+      "needs": [],
+      "minVersion": "0.7.0",
+      "status": "draft",
+      "files": {
+        "README.md": "6bb73633621cd19784d5dc4f113b70f74f2014a1c659ebd565149300211099cc",
+        "meta.json": "d310cb2d896af754ba9043721ac7a9bc77c2db8baf9a117007ead09b1f9356cd",
+        "payloads/network-time-check.sh": "f4f9e29c0f386125a2602949c4812d4911a75dbaa53aab648e70c5dd52a3c712",
+        "task.json": "ba4317ed9741ee7ac43e30b9de91aebce44e807ae508659e0164fb39c9945576"
+      }
+    },
+    {
       "id": "npm-compromised",
       "name": "Known-compromised npm packages",
       "summary": "Looks for globally installed npm packages in versions known to be compromised and reports them.",

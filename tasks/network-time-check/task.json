@@ -1,0 +1,44 @@
+{
+  "id": "network-time-check",
+  "name": "Check the clock",
+  "when": {
+    "every": "1d"
+  },
+  "if": {
+    "network": "reachable"
+  },
+  "retries": {
+    "count": 2,
+    "after": "1h"
+  },
+  "actions": [
+    {
+      "script": "payloads/network-time-check.sh",
+      "parameters": [
+        "time.apple.com"
+      ],
+      "timeout": "1m",
+      "report": "clockOffsetSeconds"
+    },
+    {
+      "if": {
+        "value": {
+          "report": "values.clockOffsetSeconds",
+          "greaterThan": 270
+        }
+      },
+      "then": [
+        {
+          "report": "clockState",
+          "value": "wrong"
+        }
+      ],
+      "else": [
+        {
+          "report": "clockState",
+          "value": "ok"
+        }
+      ]
+    }
+  ]
+}

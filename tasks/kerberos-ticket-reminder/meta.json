@@ -1,0 +1,18 @@
+{
+  "summary": "Checks every 2 hours in the company network whether the user has a valid Kerberos ticket, and asks them to sign in if it was missing twice in a row.",
+  "tags": [
+    "kerberos",
+    "sso",
+    "network"
+  ],
+  "mdm": [
+    "any"
+  ],
+  "needs": [],
+  "minVersion": "0.7.0",
+  "status": "draft",
+  "sources": [
+    "https://support.apple.com/guide/deployment/depe6a1cda64/web"
+  ],
+  "author": "Spectrechen"
+}

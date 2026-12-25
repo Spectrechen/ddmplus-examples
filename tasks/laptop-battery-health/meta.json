@@ -1,0 +1,19 @@
+{
+  "summary": "Reports the battery's condition, maximum capacity and cycle count once a week, so worn batteries can be replaced before users complain.",
+  "tags": [
+    "hardware",
+    "battery",
+    "inventory"
+  ],
+  "mdm": [
+    "any"
+  ],
+  "needs": [],
+  "minVersion": "0.7.0",
+  "status": "draft",
+  "sources": [
+    "https://support.apple.com/en-au/108376",
+    "https://support.apple.com/en-gb/102888"
+  ],
+  "author": "Spectrechen"
+}

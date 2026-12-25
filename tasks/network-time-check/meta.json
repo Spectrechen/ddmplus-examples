@@ -1,0 +1,19 @@
+{
+  "summary": "Compares the Mac's clock with a time server once a day and reports the difference. From about 5 minutes on, Kerberos sign-in fails, often without a helpful message.",
+  "tags": [
+    "network",
+    "kerberos",
+    "compliance"
+  ],
+  "mdm": [
+    "any"
+  ],
+  "needs": [],
+  "minVersion": "0.7.0",
+  "status": "draft",
+  "sources": [
+    "https://www.tenable.com/audits/items/CIS_Apple_macOS_14.0_Sonoma_v1.0.0_L1.audit:921dd44fca8f6805422fcff73632743d",
+    "https://github.com/usnistgov/macos_security/blob/main/src/mscp/data/rules/system_settings/system_settings_time_server_enforce.yaml"
+  ],
+  "author": "Spectrechen"
+}
