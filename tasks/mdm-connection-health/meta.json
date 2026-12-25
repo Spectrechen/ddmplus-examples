@@ -1,0 +1,19 @@
+{
+  "summary": "Reports once a day whether the MDM server answers, separately for the system and for the logged-in user, plus the state of the enrollment. The difference shows whether to look at the proxy, the sign-in or the network.",
+  "tags": [
+    "mdm",
+    "network",
+    "inventory"
+  ],
+  "mdm": [
+    "any"
+  ],
+  "needs": [],
+  "minVersion": "0.7.0",
+  "status": "draft",
+  "sources": [
+    "https://support.apple.com/en-am/101555",
+    "https://support.apple.com/guide/deployment/dep2bcde692e"
+  ],
+  "author": "Spectrechen"
+}
