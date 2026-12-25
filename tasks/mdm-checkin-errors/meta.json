@@ -1,0 +1,16 @@
+{
+  "summary": "When the MDM client logs 3 errors within 15 minutes, checks whether the MDM server is reachable and records the result and the enrollment state.",
+  "tags": [
+    "mdm",
+    "network",
+    "log"
+  ],
+  "mdm": [
+    "any"
+  ],
+  "needs": [],
+  "minVersion": "0.7.1",
+  "status": "validated",
+  "sources": [],
+  "author": "Spectrechen"
+}

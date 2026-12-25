@@ -46,6 +46,27 @@
       }
     },
     {
+      "id": "mdm-checkin-errors",
+      "name": "Check the MDM connection when check-ins fail",
+      "summary": "When the MDM client logs 3 errors within 15 minutes, checks whether the MDM server is reachable and records the result and the enrollment state.",
+      "tags": [
+        "mdm",
+        "network",
+        "log"
+      ],
+      "mdm": [
+        "any"
+      ],
+      "needs": [],
+      "minVersion": "0.7.1",
+      "status": "validated",
+      "files": {
+        "README.md": "165bca648a8fb4ee0918fa0d077080a99d6a8c09e21acde434e7b1dea3e9e1de",
+        "meta.json": "5f4c7b92e60e1ffdc60d7609c34bf699b3b3955180d65d5c75116c119715177f",
+        "task.json": "95100a15f8ad91109c8f2cf66eeba54ac42bf2e3607c5ee85b8320f5d1965c85"
+      }
+    },
+    {
       "id": "npm-compromised",
       "name": "Known-compromised npm packages",
       "summary": "Looks for globally installed npm packages in versions known to be compromised and reports them.",

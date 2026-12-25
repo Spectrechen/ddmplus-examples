@@ -13,6 +13,9 @@ Examples a Mac administrator can take as they are or with small changes: real, c
 - Use typed actions where they exist (`jamf`, `collect`, `if` tests, `notify`, `patch`, `brew`, `service`,
   `watchdog`, report values) and scripts only where nothing typed fits.
 - Report what they found (`report` keys) so the MDM can show it, and tell the user only when the user can do something.
+- May start on unified log messages (`{"log": {…}}` in `when.events`, ddm+ 0.7.1, docs/CONFIG.md "Log messages"):
+  always with the logging `process`, narrowed by `subsystem`, `contains` or `level: error`, with `count`/`within`
+  and a `limit`. Set `minVersion` to `0.7.1` for those.
 - Are calm: sensible `limit`, `if` conditions (user logged in, network, power) and spread (`jitter`).
 - Explain in README.md what to change (labels, texts, thresholds).
 
@@ -24,7 +27,7 @@ Examples a Mac administrator can take as they are or with small changes: real, c
    decompile or copy from vendor agents; don't paste forum posts.
 2. Write each task by the rules of docs/CONFIG.md. If the format can't express something, say so in the pull request
    instead of inventing keys: ddm+ refuses unknown keys.
-3. Set `"status": "draft"` and `"minVersion": "0.7.0"`.
+3. Set `"status": "draft"` and `"minVersion": "0.7.0"` (or `0.7.1` for log rules).
 4. Run `python3 tools/build-index.py`; it must pass. Commit `index.json` too.
 5. Open a pull request per batch of at most 5 related examples, on a branch, never pushing to main. In the pull
    request list each example with one line, its sources, and anything you were unsure about.

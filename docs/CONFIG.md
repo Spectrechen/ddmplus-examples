@@ -87,7 +87,7 @@ policies). A due task waits while its conditions don't hold; more triggers while
 | `every` | `"4h"` | At least `1m`. `validate` warns below `15m` for `jamf recon`. A new task runs once at the first pass, then once per interval |
 | `calendar` | `[{"weekday": ["mon", "thu"], "time": "09:00"}, {"day": 1, "time": "12:00"}, {"time": "18:00"}]` | `weekday` (one or a list), or `day` of the month, or neither (every day) |
 | `jitter` | `"20m"` | Per-Mac offset, stable (derived from the hardware UUID and the task ID). For `every` it defaults to the whole interval, so Macs spread out |
-| `events` | `["startup", "login", "wake", "networkChange", "configChanged", {"fileChanged": "/path"}, {"returned": "5d"}]` | See below |
+| `events` | `["startup", "login", "wake", "networkChange", "configChanged", {"fileChanged": "/path"}, {"returned": "5d"}, {"log": {…}}]` | See below |
 | `after` | `[{"task": "inventory", "result": "succeeded"}]` | `succeeded` (default), `failed` or `finished`; runs in the same agent pass right after that task. No loops |
 | `valueMatches` | `[{"report": "values.diskFreeGB", "lessThan": 20}]` | `equals`, `notEquals`, `lessThan`, `greaterThan` (numeric). Triggers when the match turns true, not while it stays true |
 
@@ -96,6 +96,30 @@ records a baseline, so nothing fires then. `startup`: the boot time changed. `lo
 user after a startup. `wake`: `kern.waketime` changed. `networkChange`: the set of active addresses changed (not on
 startup). `configChanged`: config.json's hash changed. `fileChanged`: inode, size or modification time changed. `returned`: the
 agent saw no pass for at least this long (Mac off, asleep or away; at least `1h`), e.g. back from holiday.
+
+#### Log messages (`log`)
+`{"log": {"process": "/usr/libexec/mdmclient", "subsystem": "com.apple.ManagedClient", "level": "error", "count": 3, "within": "10m"}}`
+starts the task when matching unified log messages appear. The same object works as an `if.log` test.
+
+| Key | Meaning | Default |
+|---|---|---|
+| `process` | Path of the process that logs (required) | |
+| `subsystem`, `category` | Must match exactly | any |
+| `contains` | Text the message must contain (case-sensitive) | any |
+| `level` | `error`: only error and fault messages; `any`: default and info too (debug is never read) | `any` |
+| `count`, `within` | Hits needed within the window (1–100, 1m–24h); after firing the count starts again | `1`, `10m` |
+| `anyUser` | Also count messages from processes running as a normal user | `false` |
+| `report` | `if.log` only: report key for "3 in 10m" / "none in 10m" | |
+
+- Anyone can write log messages under any subsystem name. That's why `process` is required and, unless `anyUser` is
+  set, only messages from root and system accounts (uid below 500) count. A log message only decides *when* a task
+  runs; its text never goes into scripts, placeholders, notifications or reports.
+- The agent runs one `log stream` for all log events of the configuration, only while at least one enabled task has
+  one, and stops it when the configuration no longer does. Hits are checked at the next pass (every 15 s).
+- At most 20 different log events per configuration. Texts may not contain quotes, backslashes or line breaks. Narrow
+  rules are cheaper: add `subsystem`, `contains` or `level: error` (the validator warns otherwise).
+- Find the values with `log stream --style ndjson --predicate 'process == "mdmclient"'`: `processImagePath`,
+  `subsystem`, `category`, `messageType`.
 
 ### `if`
 
@@ -216,7 +240,11 @@ Save the document as `config.json` in the bundle folder so payload paths resolve
 - Columns of the task table sort on click; this only changes the view (column # is the order in config.json).
 - Right-click an action in the flow (or press Delete) to move, duplicate or delete it; right-click a card in the
   graph to duplicate, disable or delete the task.
-- **Add Task › From Examples…** (or Tools) adds single tasks from the example bundle, with what each one needs.
+- **Add Task › From Examples…** (or Tools) adds single tasks, with what each one needs. **Built In** are the tasks of
+  the example bundle; **Online** reads the latest release of the public repository
+  [Spectrechen/ddmplus-examples](https://github.com/Spectrechen/ddmplus-examples) when you pick it (nothing is
+  fetched otherwise), checks every file against the SHA-256 in its index.json, shows the flow and the full scripts,
+  and on import writes scripts into the `payloads` folder next to the saved document (existing files are kept).
 - **Detect Vendors on This Mac…** (Configuration view, or Tools) reads paths, team IDs and versions of jamf,
   Ratatoskr, swiftDialog and Installomator and writes them into `vendors`. Installomator's team ID is not guessed.
 - The notify inspector shows the texts with placeholders filled in; **Show on This Mac** shows them as you, in the
@@ -263,6 +291,7 @@ or a 403 means the server answered). A check with `expect` uses only those statu
 | `kerberos` | `true`, `"CORP.ACME.EXAMPLE"` or `{"realm": "…", "minRemaining": "30m", "report": "kerberos"}` | The console user holds a ticket-granting ticket (for the realm) valid at least `minRemaining` (`klist -A` in the user's session, C9). `report` gets `valid until …`, `expired …`, `expires soon …` or `none` |
 | `proxy` | `"pac"`, `"manual"`, `"none"` | The system proxy setup: auto-config URL or WPAD, fixed proxy, or none |
 | `file` | `{"path": "/Library/Preferences/com.acme.agent.plist", "key": "Server.URL", "equals": "https://agent.acme.example", "report": "agentServer"}` | A setting in a file. `format` json, plist, ini (also .cfg, .conf: `key = value`, `[section]` → `section.key`) or text, guessed from the extension. `key` is a dotted path (array items by number). Compare with `equals`, `notEquals`, `lessThan`, `greaterThan` or `matches` (regular expression; the only test for text files); with none the key only has to exist; `"exists": false` passes when the file or key is absent. Files over 1 MB are not read. `report` gets the value found (max 200 characters) or `missing`/`key missing`: report.json is readable by every user, so don't report secrets |
+| `log` | `{"process": "/usr/libexec/mdmclient", "level": "error", "count": 2, "within": "30m", "report": "mdmErrors"}` | At least `count` matching messages in the last `within`, searched with `log show` (no permanent stream). Same keys as the [log event](#log-messages-log) |
 | `package` | `{"npm": "chalk", "versions": ["5.6.1"], "report": "npmChalk"}`, `{"brew": "git", "minVersion": "2.47"}`, `{"cask": "firefox"}`, `{"vscode": "ms-python.python"}` | Installed, optionally in one of `versions` (exact) or at least `minVersion`. Read from files, nothing runs. Global npm packages only. `report` gets the version or `missing` |
 | `tolerate` | `{"failures": 3}` or `{"failures": 3, "within": "1d"}` | With any test above: the else branch runs only on the 3rd failure in a row (or the 3rd within a day). Below that neither branch runs and the step shows `tolerated 1 of 3`. After the else branch ran, counting starts again |
 

@@ -1,0 +1,45 @@
+{
+  "id": "mdm-checkin-errors",
+  "name": "Check the MDM connection when check-ins fail",
+  "when": {
+    "events": [
+      {
+        "log": {
+          "process": "/usr/libexec/mdmclient",
+          "level": "error",
+          "count": 3,
+          "within": "15m"
+        }
+      }
+    ]
+  },
+  "limit": {
+    "atMostEvery": "1h"
+  },
+  "actions": [
+    {
+      "if": {
+        "internet": {
+          "url": "mdm",
+          "as": "root",
+          "report": "mdmReach"
+        }
+      },
+      "then": [
+        {
+          "report": "mdmCheckin",
+          "value": "errors, server reachable {now}"
+        }
+      ],
+      "else": [
+        {
+          "report": "mdmCheckin",
+          "value": "errors, server not reachable {now}"
+        }
+      ]
+    },
+    {
+      "collect": "management"
+    }
+  ]
+}
