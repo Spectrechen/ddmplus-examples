@@ -1,0 +1,18 @@
+{
+  "summary": "Checks twice a day whether the Mac is registered for Platform SSO and the user's sign-in is still valid. Asks the user to sign in again if it has expired.",
+  "tags": [
+    "sign-in",
+    "sso"
+  ],
+  "mdm": [
+    "any"
+  ],
+  "needs": [],
+  "minVersion": "0.7.1",
+  "status": "validated",
+  "sources": [
+    "https://support.apple.com/guide/deployment/dep7bbb05313/web",
+    "https://github.com/apple/device-management/blob/release/mdm/profiles/com.apple.extensiblesso.yaml"
+  ],
+  "author": "Spectrechen"
+}

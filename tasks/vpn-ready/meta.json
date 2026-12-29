@@ -1,0 +1,18 @@
+{
+  "summary": "Checks once a day and after a restart that everything a VPN or network filter needs is there: its configuration profile, its approved system extension and its running app. Reports the first thing that is missing.",
+  "tags": [
+    "network",
+    "vpn"
+  ],
+  "mdm": [
+    "any"
+  ],
+  "needs": [],
+  "minVersion": "0.7.1",
+  "status": "validated",
+  "sources": [
+    "https://support.apple.com/guide/deployment/depa5fb8376f/web",
+    "https://github.com/apple/device-management/blob/release/mdm/profiles/com.apple.system-extension-policy.yaml"
+  ],
+  "author": "Spectrechen"
+}

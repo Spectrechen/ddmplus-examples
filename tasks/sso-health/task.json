@@ -1,0 +1,58 @@
+{
+  "id": "sso-health",
+  "name": "Watch Platform SSO",
+  "when": {
+    "every": "12h"
+  },
+  "if": {
+    "screenUnlocked": true,
+    "network": "reachable"
+  },
+  "actions": [
+    {
+      "collect": "sso"
+    },
+    {
+      "if": {
+        "value": {
+          "report": "values.sso_registered",
+          "equals": "yes"
+        }
+      },
+      "then": [
+        {
+          "if": {
+            "value": {
+              "report": "values.sso_tokenExpired",
+              "equals": "yes"
+            }
+          },
+          "then": [
+            {
+              "report": "ssoHealth",
+              "value": "sign-in expired"
+            },
+            {
+              "notify": {
+                "title": "Please sign in again",
+                "message": "Your company sign-in on this Mac has expired. Lock the screen, unlock it with your password and sign in if you are asked to. Questions? Contact {helpdesk}."
+              }
+            }
+          ],
+          "else": [
+            {
+              "report": "ssoHealth",
+              "value": "ok"
+            }
+          ]
+        }
+      ],
+      "else": [
+        {
+          "report": "ssoHealth",
+          "value": "not registered"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "intel-only-apps",
+  "name": "Find apps that still need Rosetta",
+  "when": {
+    "every": "7d"
+  },
+  "if": {
+    "userLoggedIn": true
+  },
+  "actions": [
+    {
+      "script": "payloads/intel-only-apps.sh",
+      "as": "user",
+      "timeout": "5m",
+      "report": "intelOnlyApps"
+    }
+  ]
+}

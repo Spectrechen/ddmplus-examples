@@ -1,0 +1,19 @@
+{
+  "summary": "Runs the policies behind a custom trigger once a night, only while the Mac is on power, online and hasn't been used for 30 minutes.",
+  "tags": [
+    "jamf",
+    "maintenance"
+  ],
+  "mdm": [
+    "jamf"
+  ],
+  "needs": [
+    "jamf"
+  ],
+  "minVersion": "0.7.1",
+  "status": "validated",
+  "sources": [
+    "https://learn.jamf.com/r/en-US/jamf-pro-documentation-current/Policies"
+  ],
+  "author": "Spectrechen"
+}
