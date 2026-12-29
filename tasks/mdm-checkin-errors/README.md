@@ -6,7 +6,7 @@ Uses a unified log rule: messages of level error or fault from `/usr/libexec/mdm
 system processes count, so a user can't start it by writing fake log entries. `limit.atMostEvery` keeps it to once an
 hour. Report keys: `mdmCheckin`, `mdmReach` and the `collect management` values.
 
-- Needs: nothing besides ddm+
+- Needs: nothing besides ddmplus
 - MDM: any
-- ddm+ 0.7.1 or later (log rules)
+- ddmplus 0.7.1 or later (log rules)
 - Status: validated (passes `ddmplus validate`; not yet run on a real Mac)
