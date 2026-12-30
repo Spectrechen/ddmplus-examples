@@ -6,12 +6,26 @@
   },
   "actions": [
     {
-      "script": "payloads/admin-accounts.sh",
-      "parameters": [
-        "localadmin"
+      "if": {
+        "admins": {
+          "allowed": [
+            "localadmin"
+          ],
+          "report": "adminAccountsExtra"
+        }
+      },
+      "then": [
+        {
+          "report": "adminAccounts",
+          "value": "ok"
+        }
       ],
-      "timeout": "1m",
-      "report": "adminAccountsExtra"
+      "else": [
+        {
+          "report": "adminAccounts",
+          "value": "unexpected"
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,19 @@
+{
+  "summary": "Installs a common set of Homebrew tools once a week on Macs that have Homebrew, and reports the installed and outdated counts.",
+  "tags": [
+    "developer",
+    "homebrew"
+  ],
+  "mdm": [
+    "any"
+  ],
+  "needs": [
+    "homebrew"
+  ],
+  "minVersion": "0.8.0",
+  "status": "validated",
+  "sources": [
+    "https://docs.brew.sh/Manpage"
+  ],
+  "author": "Spectrechen"
+}

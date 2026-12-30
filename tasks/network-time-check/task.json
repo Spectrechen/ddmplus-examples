@@ -7,36 +7,41 @@
   "if": {
     "network": "reachable"
   },
-  "retries": {
-    "count": 2,
-    "after": "1h"
-  },
   "actions": [
     {
-      "script": "payloads/network-time-check.sh",
-      "parameters": [
-        "time.apple.com"
-      ],
-      "timeout": "1m",
-      "report": "clockOffsetSeconds"
-    },
-    {
       "if": {
-        "value": {
-          "report": "values.clockOffsetSeconds",
-          "greaterThan": 270
+        "clock": {
+          "server": "time.apple.com",
+          "within": "270s",
+          "report": "clockOffsetSeconds"
         }
       },
       "then": [
         {
           "report": "clockState",
-          "value": "wrong"
+          "value": "ok"
         }
       ],
       "else": [
         {
-          "report": "clockState",
-          "value": "ok"
+          "if": {
+            "value": {
+              "report": "values.clockOffsetSeconds",
+              "equals": "no answer"
+            }
+          },
+          "then": [
+            {
+              "report": "clockState",
+              "value": "no answer"
+            }
+          ],
+          "else": [
+            {
+              "report": "clockState",
+              "value": "wrong"
+            }
+          ]
         }
       ]
     }

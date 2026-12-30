@@ -1,5 +1,5 @@
 {
-  "summary": "Leaves a welcome note on each user's desktop once, at their first login after the task arrives.",
+  "summary": "Greets each user once with a notification, at their first login after the task arrives, and says who to ask for help.",
   "tags": [
     "onboarding",
     "user"
@@ -8,7 +8,7 @@
     "any"
   ],
   "needs": [],
-  "minVersion": "0.7.0",
+  "minVersion": "0.8.0",
   "status": "validated",
   "sources": [],
   "author": "Spectrechen"

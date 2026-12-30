@@ -6,24 +6,17 @@
   },
   "actions": [
     {
-      "script": "payloads/certificate-expiry.sh",
-      "parameters": [
-        "Example Device Certificate"
-      ],
-      "timeout": "1m",
-      "report": "certificateDays"
-    },
-    {
       "if": {
-        "value": {
-          "report": "values.certificateDays",
-          "equals": "missing"
+        "certificate": {
+          "name": "Example Device Certificate",
+          "validFor": "21d",
+          "report": "certificateDays"
         }
       },
       "then": [
         {
           "report": "certificateState",
-          "value": "missing"
+          "value": "ok"
         }
       ],
       "else": [
@@ -31,19 +24,19 @@
           "if": {
             "value": {
               "report": "values.certificateDays",
-              "lessThan": 21
+              "equals": "missing"
             }
           },
           "then": [
             {
               "report": "certificateState",
-              "value": "renew"
+              "value": "missing"
             }
           ],
           "else": [
             {
               "report": "certificateState",
-              "value": "ok"
+              "value": "renew"
             }
           ]
         }

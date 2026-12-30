@@ -2,16 +2,16 @@
 
 Compares the Mac's clock with a time server once a day and reports the difference. From about 5 minutes on, Kerberos sign-in fails, often without a helpful message.
 
-Change `time.apple.com` to your own time server if you have one. `clockOffsetSeconds` is the difference in full seconds,
-without the direction. `clockState` is `wrong` above 270 seconds, the limit the CIS benchmark uses.
+Change `server` to your own time server if you have one. `clockOffsetSeconds` is the difference in full seconds,
+without the direction. `clockState` is `ok`, `wrong` above 270 seconds (`within`, the limit the CIS benchmark
+uses) or `no answer`.
 
-If the server doesn't answer (UDP port 123 is often blocked in company networks), the task fails and tries twice more; the
-values then keep their last state.
+`no answer` usually means that UDP port 123 is blocked, which is common in company networks.
 
 The task doesn't set the clock. Turn on automatic time with a configuration profile, and check that the Macs can reach
 the time server.
 
 - Needs: nothing besides ddmplus
 - MDM: any
-- ddmplus 0.7.0 or later
+- ddmplus 0.8.0 or later
 - Status: validated (passes `ddmplus validate`; not yet run on a real Mac)

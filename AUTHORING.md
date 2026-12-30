@@ -11,7 +11,9 @@ Examples a Mac administrator can take as they are or with small changes: real, c
 (Jamf Pro, Intune or any MDM), solved with ddmplus tasks. Good examples:
 
 - Use typed actions where they exist (`jamf`, `collect`, `if` tests, `notify`, `patch`, `brew`, `service`,
-  `watchdog`, report values) and scripts only where nothing typed fits.
+  `watchdog`, report values). No scripts and no other files: ddmplus doesn't deliver them, admins install their own.
+- New in 0.8.0 (set `minVersion` to `0.8.0`): the tests `admins`, `certificate` and `clock`, `report` on `uptime`,
+  `collect battery`, `collect apps`, and `bootstrapToken` in `collect security`.
 - Report what they found (`report` keys) so the MDM can show it, and tell the user only when the user can do something.
 - Prefer the ddmplus 0.7.1 building blocks where they fit (set `minVersion` to `0.7.1`): `remediate` (check, fix,
   check again, with a `report` key) for anything "make sure X is so"; built-in tests `process`, `extension`,

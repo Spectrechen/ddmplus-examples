@@ -12,7 +12,8 @@
       "remediate": {
         "process": {
           "path": "/Library/Application Support/Example/agent",
-          "teamID": "ABCDE12345"
+          "teamID": "ABCDE12345",
+          "as": "root"
         }
       },
       "fix": [

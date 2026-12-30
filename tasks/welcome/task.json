@@ -14,8 +14,10 @@
   },
   "actions": [
     {
-      "script": "payloads/welcome.sh",
-      "as": "user"
+      "notify": {
+        "title": "Welcome to your new Mac",
+        "message": "This Mac is managed by {brand}. Questions? Contact {helpdesk}."
+      }
     }
   ]
 }

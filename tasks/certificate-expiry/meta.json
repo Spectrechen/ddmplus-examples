@@ -9,7 +9,7 @@
     "any"
   ],
   "needs": [],
-  "minVersion": "0.7.1",
+  "minVersion": "0.8.0",
   "status": "validated",
   "sources": [
     "https://github.com/apple/device-management/blob/release/mdm/profiles/com.apple.security.scep.yaml"

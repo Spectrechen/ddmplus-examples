@@ -14,13 +14,12 @@
         "any"
       ],
       "needs": [],
-      "minVersion": "0.7.0",
+      "minVersion": "0.8.0",
       "status": "validated",
       "files": {
-        "README.md": "11b73a0e39f2f25d8252b9b75061d0d522a456ab3f926e915f29158fae79345b",
-        "meta.json": "8b6d29e0333dafdcee07d4f91f27d04df1a5b65e8ab67b54eed110f632304b77",
-        "payloads/admin-accounts.sh": "ce63ac97d8b7db9737b2f979b8aebdf220426ea98591320d5cfcfdf50cda8b79",
-        "task.json": "1452887bdcbe9dc55040ab0d2cb9c574aa6abb06b5bd403ca6a2c98ba57e3e71"
+        "README.md": "61f47806ed54bf13c93e28089a9adca0359e236f2ac7c9edcf5511082399526b",
+        "meta.json": "8e21ba815e4f886fd6a46a3548d23ec14233f6d17d452f6bcaa9fea33421a3dd",
+        "task.json": "6e906aef82cbc71f8f2f266a3f4dd63d907f0295430f61b45e7715d71debbd9b"
       }
     },
     {
@@ -80,13 +79,12 @@
         "any"
       ],
       "needs": [],
-      "minVersion": "0.7.0",
+      "minVersion": "0.8.0",
       "status": "validated",
       "files": {
-        "README.md": "5f9a52626b6a596b92ff9ffac4df75e06f44ef7307cc298b80cad54cb0776f7d",
-        "meta.json": "d9b12e05e2b519c877c2bdcf95721c1def9a5756da2ba3657060cf95917cf148",
-        "payloads/bootstrap-token.sh": "c5973b876fe5f2b1c81eba2a6729ecbeba93d50df9b73d73ea50e57e9c78f291",
-        "task.json": "3f2488652a42a0ea03bca2028f837774fd2d6e1e26469d5f38e809a937bf41a1"
+        "README.md": "e5106a5148dfb49dddeb0e0d2402f876a479a2fc1096067ca41bf9ed2a6eb673",
+        "meta.json": "ddb11b638a91ce7127ef257960adfa3730e3da5f333c6d04192d062b5c4ceaa3",
+        "task.json": "7014b2e0795374cd2baa88067c1514a09a5fcdbe3a456a76208205767cd1df9c"
       }
     },
     {
@@ -102,19 +100,18 @@
         "any"
       ],
       "needs": [],
-      "minVersion": "0.7.1",
+      "minVersion": "0.8.0",
       "status": "validated",
       "files": {
-        "README.md": "0689d95978d19de395a0eac57dabad0aee99e80ba86b08f08376dae6e770cd9e",
-        "meta.json": "025705ec40f572ec7f2ba4cc78be8dc6810d9ce303b942e1d543964aaca7a589",
-        "payloads/certificate-expiry.sh": "1f41069121aae03eb25c0974ccef041a82eb653e666d769020a4bd052404d00d",
-        "task.json": "aa833af42ebc94cea3a16459909697d6370f94f51535b0ca356cdd0d9a518962"
+        "README.md": "bc62ad166eca07f6f75ba3c1df051f03dbcb428475266c79db2b57d53a29eaea",
+        "meta.json": "96157230a99f2a5867d45dd25e2afb8bc7851663e252a0279d42e87b15ea5ecc",
+        "task.json": "6ec8a833ad88c57b20fb17e6c500bbb64221ea50a207cedfc1bf7517e04aa560"
       }
     },
     {
-      "id": "developer-brewfile",
+      "id": "developer-tools",
       "name": "Keep developer Macs on a common Homebrew set",
-      "summary": "Installs the tools in a Brewfile once a week on Macs that have Homebrew, and reports the installed and outdated counts.",
+      "summary": "Installs a common set of Homebrew tools once a week on Macs that have Homebrew, and reports the installed and outdated counts.",
       "tags": [
         "developer",
         "homebrew"
@@ -125,13 +122,12 @@
       "needs": [
         "homebrew"
       ],
-      "minVersion": "0.7.1",
+      "minVersion": "0.8.0",
       "status": "validated",
       "files": {
-        "README.md": "abe6097cbe2101fa3d5ce82be40759d395f2d9dd8da7550819ae1173471511e4",
-        "meta.json": "ed0d2130a045325c6e3264bc1b988b0a69fe73519b841f9d9cf0ebd3cc93177e",
-        "payloads/Brewfile": "5e5bcd541f5fab45807ee5878c35e76e0c87b825e5d3569010ea04bdfcc8efe7",
-        "task.json": "9e58b6789a694c0705b098693f067188f246c1f184ed655f75d86499015ca51f"
+        "README.md": "2ff7b5b93fc40ceb66d6368fef39274f1177ca76b921b2bc50c226c514fdff38",
+        "meta.json": "0c910bc3a48e95c265226a7485227addcf4a9e9a94fabde0b2743d640ed162ba",
+        "task.json": "5d5af78ba9c64f5b445ec6d7c68a99a94908c2a386e62c91594dc8c0d97bd753"
       }
     },
     {
@@ -147,13 +143,12 @@
         "any"
       ],
       "needs": [],
-      "minVersion": "0.7.0",
+      "minVersion": "0.8.0",
       "status": "validated",
       "files": {
-        "README.md": "97a25118845aece9c3cc3494b29e515b5f5ecc85e99e1c1020aaa3293f51df2d",
-        "meta.json": "086116bdc0db3c1a26ba8178aea3e0f0c1c074e73337822255f8f8d3a2c85988",
-        "payloads/filevault-status.sh": "42d0aaa1f9b9608ee5fe68664f978e98c3f9fc67be63d00eb74e6c42b39c51f7",
-        "task.json": "2e87aca624b801a194ea5804618ea2abd7180903cb5f2b59e617a3381a717792"
+        "README.md": "7733b183f04ce0bd4ca6745299af98ebf724b09b928540ebd1c869de8ce685b5",
+        "meta.json": "268b7573789b41d1d9f5aa1e14c140043584e2bd777e0049d940b0003de0f2ed",
+        "task.json": "b74f7ca9bc6349b1721222a1f8c682227cbb34669af38938ec7081cf967cda6d"
       }
     },
     {
@@ -168,13 +163,12 @@
         "any"
       ],
       "needs": [],
-      "minVersion": "0.7.1",
+      "minVersion": "0.8.0",
       "status": "validated",
       "files": {
-        "README.md": "a4f735a3a2e18b7072303c07843f6932e8592e73ea10af51458edb2b1c46514f",
-        "meta.json": "3e732b7f87d323bcb8409111b78719dd468ede771bf8e8d09dbeca5391971857",
-        "payloads/intel-only-apps.sh": "4cadc929a135b38fee98065d6352816075672b80b7d6372a2a999d4c6a6d495b",
-        "task.json": "ae74a437679a8b11d6787397fca938e2f3aadd1323f306fdffd79f93d71c2310"
+        "README.md": "9d58772d6bc3085ed920f98953418c24a825d6aa5dc3c0ed2d83addf42535e86",
+        "meta.json": "ec7cd9e04e62354fe78cc1519142ae43b9b3a3e5614c83ceb85a206bc4a7a970",
+        "task.json": "953f5c2dab77763a007d004b65a39653af211fcad0de81cf2288c89d3094e994"
       }
     },
     {
@@ -278,13 +272,12 @@
         "any"
       ],
       "needs": [],
-      "minVersion": "0.7.0",
+      "minVersion": "0.8.0",
       "status": "validated",
       "files": {
-        "README.md": "eb8baf29c6c804465b086bac30d25e55997f3f57dc2f2e2c772190b64b589f69",
-        "meta.json": "be0602c413365930116bdc49660b60f3e6caff9cb9baa39a97d8cadd7767d46f",
-        "payloads/laptop-battery-health.sh": "2a733787ddd41f5a7feb99a7eedfc3204f68fc50ebf4589eddcf492ce12dc010",
-        "task.json": "b98cbc669fc1b2c768d97265c730d080ceae2933e44f71e03062011e73192a30"
+        "README.md": "d07799de155c11eef908f2475e6773db0b9e77ee4b2b257cf0a49f06290790f3",
+        "meta.json": "30ca7848a057eff7e151fefa7416e4740b7015dd9a957afcd6ca457d18b004e5",
+        "task.json": "97f1a27911bcd64334ee645b556c2efe12ee597c9392972fb05f4244642d15d2"
       }
     },
     {
@@ -300,13 +293,12 @@
         "any"
       ],
       "needs": [],
-      "minVersion": "0.7.0",
+      "minVersion": "0.8.0",
       "status": "validated",
       "files": {
-        "README.md": "f3447a400c4d779553282a4a0d7ce001307dfa35d6e411b1568288132e488b18",
-        "meta.json": "70f64a96b173a4fa5dc565ce3a31b71f542ae3860a70fcce54ce7f895554b717",
-        "payloads/low-disk-space.sh": "7cf3c2d6d743cb5203ae77362c647ca77bfa836396d6cca1aac691ec3d3aea70",
-        "task.json": "6db6f0b3e1df54b5f3d3ccd259f00dea59d371263477dac8fc490fb4d264949a"
+        "README.md": "1c1956f3f4608486e3636629eed092a41eeb32746ab7eef2cd90283591008c86",
+        "meta.json": "eb4ce80e2861663e80964c0aced00ec1f643d828937c4e9376a2478cc95e055c",
+        "task.json": "e04bcfeb80770d2fae68e69068a59eb82df21b9f64b4af52f067fb1f940c1033"
       }
     },
     {
@@ -366,7 +358,7 @@
       "minVersion": "0.7.1",
       "status": "validated",
       "files": {
-        "README.md": "5ce0deda0a2a7b1d6b40cb192babba8ea562a8db30a8d21df5a4b942f8c15a90",
+        "README.md": "b248de994b0e46c41570f6d7bd192f759401a5cecfe14093a51dfca7f8e0fb0e",
         "meta.json": "e8388cd5f5537d7dc64f9f5ff29cc3e6e4f492b76902041a2e36027af18d9b1e",
         "task.json": "aa520ffd7824af3490e1deadf956fc8bf2224c6330c8ca635a77a2fb535c9872"
       }
@@ -405,13 +397,12 @@
         "any"
       ],
       "needs": [],
-      "minVersion": "0.7.0",
+      "minVersion": "0.8.0",
       "status": "validated",
       "files": {
-        "README.md": "365a67c5651c56b3a9a6f77622e69927fba82732e36d1fea75280391e626e3eb",
-        "meta.json": "8e12270465f6addcdb91c7fa7ebab04ad7718e264fb40e5b7967c7268caed48c",
-        "payloads/network-time-check.sh": "f4f9e29c0f386125a2602949c4812d4911a75dbaa53aab648e70c5dd52a3c712",
-        "task.json": "ba4317ed9741ee7ac43e30b9de91aebce44e807ae508659e0164fb39c9945576"
+        "README.md": "cb10c7b1e40a83b630fc5693cdc56bf0a19faa702dd4144a4b7fb39cecad1e2f",
+        "meta.json": "af234de2cd9f3823523b36a4879f16cfde0cb8c793aba8207c70df91b9aa21f1",
+        "task.json": "becb1f54404e2c497cdfbc0d058c640e02e7611a6708cd0bebd00307279bc29f"
       }
     },
     {
@@ -553,13 +544,12 @@
         "any"
       ],
       "needs": [],
-      "minVersion": "0.7.0",
+      "minVersion": "0.8.0",
       "status": "validated",
       "files": {
-        "README.md": "e0f89dfc1afc1d3a723cfb12f9f6c4ce4daa7042b80b8b456bfc99b799f775a5",
-        "meta.json": "350c50fdf9853750c82b528ff629005b05085390c367a78c66cf7bebec911ef4",
-        "payloads/restart-reminder.sh": "e055f71f7feb554cd6487d9828becc199c15670a50797a2009276224f4a62af0",
-        "task.json": "5523709779ee944bf5796f5b33fab21e17354b88b79d088a8c254d35b2387525"
+        "README.md": "ddabbd6418a00752d00e43cb3ae395a7444668b3d79baef54eab6afa32c2d5ed",
+        "meta.json": "0cbf6764fece8f0033b50e74482d81c59f0ee193481a9988bd8d0315e3f0551a",
+        "task.json": "455a2a30b26a5f7ecec1642407be4e6dd1971e931959f58f428b0c8c037a231d"
       }
     },
     {
@@ -574,12 +564,12 @@
         "any"
       ],
       "needs": [],
-      "minVersion": "0.7.1",
+      "minVersion": "0.7.3",
       "status": "validated",
       "files": {
-        "README.md": "9b3e58f0f13116649b2a1c605bfc29d5548a32567bbf16a576338e181cc6cb75",
-        "meta.json": "8e83d4477bdfc6fbf6b047b2dc9d8aafac80086f1caed3a8a1486ffadaa88f8b",
-        "task.json": "0ab7f3e523a75334bb49430bb318adc834b428bccaf16d6e68f8ef0352cf9c7d"
+        "README.md": "7305595c79867b82f457cdebce97b1221d4dd2b1beb6649a8f2edef28b2fa3bb",
+        "meta.json": "f25ae4916d321db0ca37478206cb72fe3d39df7563f90d3b79e2e96b29972561",
+        "task.json": "1684aa16919ddaab0bdfd9e1411c41e4611f5098269cc29438830680f8f5bbd6"
       }
     },
     {
@@ -730,7 +720,7 @@
     {
       "id": "welcome",
       "name": "Welcome note for each user",
-      "summary": "Leaves a welcome note on each user's desktop once, at their first login after the task arrives.",
+      "summary": "Greets each user once with a notification, at their first login after the task arrives, and says who to ask for help.",
       "tags": [
         "onboarding",
         "user"
@@ -739,13 +729,12 @@
         "any"
       ],
       "needs": [],
-      "minVersion": "0.7.0",
+      "minVersion": "0.8.0",
       "status": "validated",
       "files": {
-        "README.md": "869b0a372886f196b839c438a25da262538d750ef3af7d8eb601ee89d4f2540b",
-        "meta.json": "e2e7ea45fa8c7f73baee54e90786a4d607178df309e8406a348459371088f877",
-        "payloads/welcome.sh": "9803a6d804c2bae02f5168f84ce90c747cfd2c6b69e1f142c15f0410d9e5049e",
-        "task.json": "2b46b58101034a25550dbc112399e8ded6b766b5f8f53b0fc3f3576f0e13fe0b"
+        "README.md": "cac221e1ab2dfa44b18201b03aa5bf24962f19aaec5be9859a148588fd61efb7",
+        "meta.json": "6db48060e1d465df7b9e98644f80b1e48d883cb79393d78e70f921e1a7f584e0",
+        "task.json": "d5c7386ece28f81f3486e104a53127b9cab13770120bb950634ebcd1963a41d4"
       }
     }
   ]

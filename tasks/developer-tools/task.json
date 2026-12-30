@@ -1,5 +1,5 @@
 {
-  "id": "developer-brewfile",
+  "id": "developer-tools",
   "name": "Keep developer Macs on a common Homebrew set",
   "when": {
     "calendar": [
@@ -27,9 +27,12 @@
       },
       "then": [
         {
-          "brew": "bundle",
-          "file": "payloads/Brewfile",
-          "sha256": "5e5bcd541f5fab45807ee5878c35e76e0c87b825e5d3569010ea04bdfcc8efe7",
+          "brew": "install",
+          "formulae": [
+            "git",
+            "jq",
+            "shellcheck"
+          ],
           "timeout": "1h"
         },
         {

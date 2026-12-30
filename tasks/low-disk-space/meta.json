@@ -9,7 +9,7 @@
     "any"
   ],
   "needs": [],
-  "minVersion": "0.7.0",
+  "minVersion": "0.8.0",
   "status": "validated",
   "sources": [
     "https://support.apple.com/en-ie/102624",

@@ -2,17 +2,17 @@
 
 Reports the battery's condition, maximum capacity and cycle count once a week, so worn batteries can be replaced before users complain.
 
-- `batteryCondition`: `Normal` or `Service Recommended`, as in System Information.
-- `batteryCapacity`: percent of the original capacity, without the percent sign. Intel Macs may not show it.
-- `batteryCycles`: Apple lists the maximum for each model (1000 for most).
+- `batt_condition`: `Normal` or `Service Recommended`, as in System Information.
+- `batt_capacity`: percent of the original capacity, without the percent sign. Intel Macs may not show it.
+- `batt_cycles`: Apple lists the maximum for each model (1000 for most).
 
 A Mac without a battery reports `none` for all three. Go by the condition first; the other two help you plan. Apple
 designs batteries to keep up to 80% at the maximum cycle count.
 
-Use the values for a list in your MDM, e.g. with `ddmplus carrier jamf-ea values.batteryCondition` or
-`ddmplus carrier intune-attribute values.batteryCondition`. The user isn't told, because replacing the battery is up to IT.
+Use the values for a list in your MDM, e.g. with `ddmplus carrier jamf-ea values.batt_condition` or
+`ddmplus carrier intune-attribute values.batt_condition`. The user isn't told, because replacing the battery is up to IT.
 
 - Needs: nothing besides ddmplus
 - MDM: any
-- ddmplus 0.7.0 or later
+- ddmplus 0.8.0 or later
 - Status: validated (passes `ddmplus validate`; not yet run on a real Mac)

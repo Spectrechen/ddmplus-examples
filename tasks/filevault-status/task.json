@@ -6,14 +6,12 @@
   },
   "actions": [
     {
-      "script": "payloads/filevault-status.sh",
-      "timeout": "1m",
-      "report": "filevault"
+      "collect": "security"
     },
     {
       "if": {
         "value": {
-          "report": "values.filevault",
+          "report": "values.sec_fileVault",
           "equals": "deferred"
         },
         "screenUnlocked": true

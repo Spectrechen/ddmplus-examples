@@ -1,4 +1,0 @@
-# Tools every developer Mac should have. Runs as the user who owns Homebrew.
-brew "git"
-brew "jq"
-brew "shellcheck"

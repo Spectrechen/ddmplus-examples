@@ -9,7 +9,7 @@
     "any"
   ],
   "needs": [],
-  "minVersion": "0.7.0",
+  "minVersion": "0.8.0",
   "status": "validated",
   "sources": [
     "https://www.tenable.com/audits/items/CIS_Apple_macOS_14.0_Sonoma_v1.0.0_L1.audit:921dd44fca8f6805422fcff73632743d",

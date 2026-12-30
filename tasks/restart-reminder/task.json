@@ -18,15 +18,10 @@
   },
   "actions": [
     {
-      "script": "payloads/restart-reminder.sh",
-      "timeout": "1m",
-      "report": "uptimeDays"
-    },
-    {
       "if": {
-        "value": {
-          "report": "values.uptimeDays",
-          "greaterThan": 13
+        "uptime": {
+          "moreThan": "14d",
+          "report": "uptimeDays"
         }
       },
       "then": [

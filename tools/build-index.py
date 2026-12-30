@@ -47,13 +47,13 @@ def check(folder):
         errors.append(f"{where}: status must be 'draft', 'validated' or 'tested'")
     if meta.get("status") == "tested" and not meta.get("testedOn"):
         errors.append(f"{where}: a tested example says where (testedOn)")
-    referenced = set(re.findall(r"payloads/[A-Za-z0-9._-]+", json.dumps(task)))
     files = sorted(p for p in folder.rglob("*") if p.is_file() and p.name != ".DS_Store")
-    present = {str(p.relative_to(folder)) for p in files if p.parts[-2] == "payloads"}
-    for missing in sorted(referenced - present):
-        errors.append(f"{where}: {missing} is used but not in the folder")
-    for extra in sorted(present - referenced):
-        errors.append(f"{where}: {extra} is not used by the task")
+    # ddmplus doesn't deliver files, so an example consists of these three only.
+    for path in files:
+        if str(path.relative_to(folder)) not in ("task.json", "meta.json", "README.md"):
+            errors.append(f"{where}: {path.relative_to(folder)} doesn't belong here (examples use built-in actions, no scripts)")
+    if "payloads/" in json.dumps(task):
+        errors.append(f"{where}: name files by their absolute path on the Mac, not payloads/…")
     for path in files:
         if path.stat().st_size > 256 * 1024:
             errors.append(f"{where}: {path.name} is larger than 256 KB")

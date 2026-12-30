@@ -8,7 +8,7 @@
     "any"
   ],
   "needs": [],
-  "minVersion": "0.7.1",
+  "minVersion": "0.8.0",
   "status": "validated",
   "sources": [
     "https://support.apple.com/102527"
