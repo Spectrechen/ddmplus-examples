@@ -11,7 +11,7 @@ or supported by any MDM vendor.
 The examples need no scripts: they use what ddmplus has built in. ddmplus can start your own scripts too, but it doesn't
 deliver them. Install them with your MDM and name their absolute path in the task.
 
-**Versions:** this branch is for ddmplus 0.8.0, which isn't released yet. For ddmplus 0.7.3 use
+**Versions:** these examples are for ddmplus 0.8.0 or later. For ddmplus 0.7.3 use
 [release v3](https://github.com/Spectrechen/ddmplus-examples/releases/tag/v3).
 
 ## Layout
