@@ -1,0 +1,43 @@
+{
+  "id": "software-update-status",
+  "name": "Report available Apple updates",
+  "when": {
+    "calendar": [
+      {
+        "weekday": "tue",
+        "time": "11:00"
+      }
+    ],
+    "jitter": "2h"
+  },
+  "if": {
+    "network": "reachable"
+  },
+  "timeout": "15m",
+  "retries": {
+    "count": 2,
+    "after": "2h"
+  },
+  "actions": [
+    {
+      "collect": "updates"
+    },
+    {
+      "if": {
+        "value": {
+          "report": "values.upd_count",
+          "greaterThan": 0
+        },
+        "screenUnlocked": true
+      },
+      "then": [
+        {
+          "notify": {
+            "title": "Updates are available",
+            "message": "Apple updates are ready for your Mac. Please install them today under System Settings › General › Software Update."
+          }
+        }
+      ]
+    }
+  ]
+}

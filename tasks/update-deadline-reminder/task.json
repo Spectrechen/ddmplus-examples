@@ -1,0 +1,62 @@
+{
+  "id": "update-deadline-reminder",
+  "name": "Remind of the macOS update deadline",
+  "when": {
+    "calendar": [
+      {
+        "time": "10:00"
+      }
+    ],
+    "jitter": "1h"
+  },
+  "if": {
+    "screenUnlocked": true
+  },
+  "actions": [
+    {
+      "collect": "enforcement"
+    },
+    {
+      "if": {
+        "value": {
+          "report": "values.enf_state",
+          "equals": "pending"
+        }
+      },
+      "then": [
+        {
+          "if": {
+            "value": {
+              "report": "values.enf_daysLeft",
+              "lessThan": 4
+            }
+          },
+          "then": [
+            {
+              "notify": {
+                "title": "macOS update due soon",
+                "message": "macOS {value:enf_version} will be installed on {value:enf_deadlineText} and your Mac will restart. To choose the time yourself, install it before then under System Settings › General › Software Update."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "if": {
+        "value": {
+          "report": "values.enf_state",
+          "equals": "past due"
+        }
+      },
+      "then": [
+        {
+          "notify": {
+            "title": "macOS update overdue",
+            "message": "The update to macOS {value:enf_version} is overdue and your Mac may restart soon. Please save your work and install it now under System Settings › General › Software Update."
+          }
+        }
+      ]
+    }
+  ]
+}
