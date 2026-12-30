@@ -1,0 +1,17 @@
+{
+  "summary": "Lists once a week the apps in /Applications that only contain Intel code, so you can replace them before macOS 28, where Rosetta only works for certain older games.",
+  "tags": [
+    "software",
+    "inventory"
+  ],
+  "mdm": [
+    "any"
+  ],
+  "needs": [],
+  "minVersion": "0.7.1",
+  "status": "validated",
+  "sources": [
+    "https://support.apple.com/102527"
+  ],
+  "author": "Spectrechen"
+}

@@ -10,7 +10,7 @@
   ],
   "needs": [],
   "minVersion": "0.7.0",
-  "status": "draft",
+  "status": "validated",
   "sources": [
     "https://github.com/Installomator/Installomator/releases",
     "https://github.com/Installomator/Installomator/wiki"

@@ -7,7 +7,7 @@ Change `greaterThan` (13 means "14 days or more"), the days and the text. The ta
 `uptimeDays` counts full days since the last start, including the time the Mac was asleep. It is updated only when the
 task runs, so expect it to be up to four days old.
 
-- Needs: nothing besides ddm+
+- Needs: nothing besides ddmplus
 - MDM: any
-- ddm+ 0.7.0 or later
-- Status: draft (not yet checked by `ddmplus validate`; not yet run on a real Mac)
+- ddmplus 0.7.0 or later
+- Status: validated (passes `ddmplus validate`; not yet run on a real Mac)

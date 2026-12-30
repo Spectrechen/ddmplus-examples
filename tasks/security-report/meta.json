@@ -1,0 +1,18 @@
+{
+  "summary": "Reports FileVault, System Integrity Protection, the firewall, stealth mode, Gatekeeper and the XProtect version once a day, and one value that says whether the basics are on.",
+  "tags": [
+    "security",
+    "compliance"
+  ],
+  "mdm": [
+    "any"
+  ],
+  "needs": [],
+  "minVersion": "0.7.1",
+  "status": "validated",
+  "sources": [
+    "https://pages.nist.gov/macos_security/",
+    "https://support.apple.com/guide/deployment/dep0a2cb7686/web"
+  ],
+  "author": "Spectrechen"
+}

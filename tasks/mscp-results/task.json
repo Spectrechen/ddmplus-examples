@@ -1,0 +1,14 @@
+{
+  "id": "mscp-results",
+  "name": "Report the results of your mSCP baseline",
+  "when": {
+    "every": "1d",
+    "jitter": "4h"
+  },
+  "actions": [
+    {
+      "collect": "mscp",
+      "baseline": "cis_lvl1"
+    }
+  ]
+}

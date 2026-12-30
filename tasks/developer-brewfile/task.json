@@ -1,0 +1,51 @@
+{
+  "id": "developer-brewfile",
+  "name": "Keep developer Macs on a common Homebrew set",
+  "when": {
+    "calendar": [
+      {
+        "weekday": "tue",
+        "time": "12:30"
+      }
+    ],
+    "jitter": "2h"
+  },
+  "if": {
+    "network": "reachable",
+    "userLoggedIn": true
+  },
+  "actions": [
+    {
+      "collect": "packages"
+    },
+    {
+      "if": {
+        "value": {
+          "report": "values.pkg_brew",
+          "notEquals": "missing"
+        }
+      },
+      "then": [
+        {
+          "brew": "bundle",
+          "file": "payloads/Brewfile",
+          "sha256": "5e5bcd541f5fab45807ee5878c35e76e0c87b825e5d3569010ea04bdfcc8efe7",
+          "timeout": "1h"
+        },
+        {
+          "report": "developerTools",
+          "value": "current {date}"
+        },
+        {
+          "collect": "packages"
+        }
+      ],
+      "else": [
+        {
+          "report": "developerTools",
+          "value": "no Homebrew"
+        }
+      ]
+    }
+  ]
+}

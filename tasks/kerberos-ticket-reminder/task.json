@@ -1,0 +1,37 @@
+{
+  "id": "kerberos-ticket-reminder",
+  "name": "Remind of an expired Kerberos ticket",
+  "when": {
+    "every": "2h"
+  },
+  "if": {
+    "screenUnlocked": true,
+    "network": {
+      "host": "dc.example.com",
+      "port": 88
+    }
+  },
+  "actions": [
+    {
+      "if": {
+        "kerberos": {
+          "realm": "CORP.EXAMPLE.COM",
+          "minRemaining": "30m",
+          "report": "kerberosTicket"
+        },
+        "tolerate": {
+          "failures": 2
+        }
+      },
+      "then": [],
+      "else": [
+        {
+          "notify": {
+            "title": "Sign in to the company network",
+            "message": "Your sign-in for file shares and internal websites has expired. Click the key symbol in the menu bar and choose Sign In. Questions? Contact {helpdesk}."
+          }
+        }
+      ]
+    }
+  ]
+}

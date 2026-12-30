@@ -12,7 +12,7 @@ ID in brackets.
 A new release reaches all Macs within a week without a test by you. If you want to test first, deploy Installomator from
 your MDM instead. The Macs need to reach github.com.
 
-- Needs: nothing besides ddm+
+- Needs: nothing besides ddmplus
 - MDM: any
-- ddm+ 0.7.0 or later
-- Status: draft (not yet checked by `ddmplus validate`; not yet run on a real Mac)
+- ddmplus 0.7.0 or later
+- Status: validated (passes `ddmplus validate`; not yet run on a real Mac)

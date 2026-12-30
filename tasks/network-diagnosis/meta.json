@@ -1,0 +1,18 @@
+{
+  "summary": "A user starts it with `ddmplus start network-diagnosis` when something with the network is wrong. It compares the system's connection with the user's and says in a notification what to tell the helpdesk.",
+  "tags": [
+    "network",
+    "helpdesk",
+    "proxy"
+  ],
+  "mdm": [
+    "any"
+  ],
+  "needs": [],
+  "minVersion": "0.7.1",
+  "status": "validated",
+  "sources": [
+    "https://support.apple.com/en-am/101555"
+  ],
+  "author": "Spectrechen"
+}

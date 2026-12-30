@@ -1,0 +1,27 @@
+{
+  "id": "bootstrap-token",
+  "name": "Report a missing bootstrap token",
+  "when": {
+    "every": "1d"
+  },
+  "if": {
+    "network": "reachable"
+  },
+  "actions": [
+    {
+      "script": "payloads/bootstrap-token.sh",
+      "timeout": "1m",
+      "report": "bootstrapToken"
+    },
+    {
+      "if": {
+        "userLoggedIn": true
+      },
+      "then": [
+        {
+          "collect": "accounts"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "id": "security-report",
+  "name": "Report the security basics",
+  "when": {
+    "every": "1d"
+  },
+  "actions": [
+    {
+      "collect": "security"
+    },
+    {
+      "if": {
+        "value": {
+          "report": "values.sec_fileVault",
+          "equals": "on"
+        }
+      },
+      "then": [
+        {
+          "if": {
+            "value": {
+              "report": "values.sec_sip",
+              "equals": "on"
+            }
+          },
+          "then": [
+            {
+              "if": {
+                "value": {
+                  "report": "values.sec_firewall",
+                  "equals": "on"
+                }
+              },
+              "then": [
+                {
+                  "report": "securityBasics",
+                  "value": "ok"
+                }
+              ],
+              "else": [
+                {
+                  "report": "securityBasics",
+                  "value": "check"
+                }
+              ]
+            }
+          ],
+          "else": [
+            {
+              "report": "securityBasics",
+              "value": "check"
+            }
+          ]
+        }
+      ],
+      "else": [
+        {
+          "report": "securityBasics",
+          "value": "check"
+        }
+      ]
+    },
+    {
+      "if": {
+        "value": {
+          "report": "values.sec_gatekeeper",
+          "notEquals": "on"
+        }
+      },
+      "then": [
+        {
+          "report": "securityBasics",
+          "value": "check"
+        }
+      ]
+    }
+  ]
+}

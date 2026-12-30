@@ -2,6 +2,182 @@
   "formatVersion": 1,
   "tasks": [
     {
+      "id": "admin-accounts",
+      "name": "Report unexpected local admin accounts",
+      "summary": "Reports once a day which local accounts have administrator rights although they are not on your list of allowed admins.",
+      "tags": [
+        "security",
+        "compliance",
+        "accounts"
+      ],
+      "mdm": [
+        "any"
+      ],
+      "needs": [],
+      "minVersion": "0.7.0",
+      "status": "validated",
+      "files": {
+        "README.md": "11b73a0e39f2f25d8252b9b75061d0d522a456ab3f926e915f29158fae79345b",
+        "meta.json": "8b6d29e0333dafdcee07d4f91f27d04df1a5b65e8ab67b54eed110f632304b77",
+        "payloads/admin-accounts.sh": "ce63ac97d8b7db9737b2f979b8aebdf220426ea98591320d5cfcfdf50cda8b79",
+        "task.json": "1452887bdcbe9dc55040ab0d2cb9c574aa6abb06b5bd403ca6a2c98ba57e3e71"
+      }
+    },
+    {
+      "id": "agent-config-drift",
+      "name": "Repair an agent that talks to the wrong server",
+      "summary": "Checks every four hours that an agent's settings file names the right server. Repairs it with a Jamf policy, but only after three wrong results within a day.",
+      "tags": [
+        "security",
+        "self-healing",
+        "jamf"
+      ],
+      "mdm": [
+        "jamf"
+      ],
+      "needs": [
+        "jamf"
+      ],
+      "minVersion": "0.7.1",
+      "status": "validated",
+      "files": {
+        "README.md": "e80d9b94bbaa45573eee8954d4b1a4f295c10832ac3507d343bd3d4138106ae1",
+        "meta.json": "e5d7684aaba8b7fc1828a6228bea3c6dd9729b4cc35eb41f80b445200dfc11a4",
+        "task.json": "4b7f8e3a53955006bf9094dadb9038e39a8a1e170a083575e72b8339e56ea526"
+      }
+    },
+    {
+      "id": "back-from-holiday",
+      "name": "Catch up after a long absence",
+      "summary": "When a Mac comes back after five days or more, collects its sign-in, update and security state at once and tells the user if a macOS update is overdue.",
+      "tags": [
+        "updates",
+        "sign-in",
+        "user"
+      ],
+      "mdm": [
+        "any"
+      ],
+      "needs": [],
+      "minVersion": "0.7.1",
+      "status": "validated",
+      "files": {
+        "README.md": "8b19374f1f4a6bf2b1bbad5b4ccf827788ccdf3d7bcbe33db9d7cbccc8146381",
+        "meta.json": "ad5a38d82d360ae2c1bc59ed2da1e8e3c63bc2a088a71b7f10c36690c0312317",
+        "task.json": "610a9219f862479a9ad6a90f5419160e61d4a9619d88145b4e20574ef9efe59e"
+      }
+    },
+    {
+      "id": "bootstrap-token",
+      "name": "Report a missing bootstrap token",
+      "summary": "Reports whether the MDM holds the Mac's bootstrap token, and whether the logged-in user has a secure token. Without the token, Macs with Apple silicon may need a user's password to install managed updates.",
+      "tags": [
+        "security",
+        "enrollment",
+        "updates"
+      ],
+      "mdm": [
+        "any"
+      ],
+      "needs": [],
+      "minVersion": "0.7.0",
+      "status": "validated",
+      "files": {
+        "README.md": "5f9a52626b6a596b92ff9ffac4df75e06f44ef7307cc298b80cad54cb0776f7d",
+        "meta.json": "d9b12e05e2b519c877c2bdcf95721c1def9a5756da2ba3657060cf95917cf148",
+        "payloads/bootstrap-token.sh": "c5973b876fe5f2b1c81eba2a6729ecbeba93d50df9b73d73ea50e57e9c78f291",
+        "task.json": "3f2488652a42a0ea03bca2028f837774fd2d6e1e26469d5f38e809a937bf41a1"
+      }
+    },
+    {
+      "id": "certificate-expiry",
+      "name": "Warn before a Wi-Fi or VPN certificate expires",
+      "summary": "Reports once a day how many days a certificate in the System keychain is still valid, and whether it needs attention.",
+      "tags": [
+        "network",
+        "certificates",
+        "vpn"
+      ],
+      "mdm": [
+        "any"
+      ],
+      "needs": [],
+      "minVersion": "0.7.1",
+      "status": "validated",
+      "files": {
+        "README.md": "0689d95978d19de395a0eac57dabad0aee99e80ba86b08f08376dae6e770cd9e",
+        "meta.json": "025705ec40f572ec7f2ba4cc78be8dc6810d9ce303b942e1d543964aaca7a589",
+        "payloads/certificate-expiry.sh": "1f41069121aae03eb25c0974ccef041a82eb653e666d769020a4bd052404d00d",
+        "task.json": "aa833af42ebc94cea3a16459909697d6370f94f51535b0ca356cdd0d9a518962"
+      }
+    },
+    {
+      "id": "developer-brewfile",
+      "name": "Keep developer Macs on a common Homebrew set",
+      "summary": "Installs the tools in a Brewfile once a week on Macs that have Homebrew, and reports the installed and outdated counts.",
+      "tags": [
+        "developer",
+        "homebrew"
+      ],
+      "mdm": [
+        "any"
+      ],
+      "needs": [
+        "homebrew"
+      ],
+      "minVersion": "0.7.1",
+      "status": "validated",
+      "files": {
+        "README.md": "abe6097cbe2101fa3d5ce82be40759d395f2d9dd8da7550819ae1173471511e4",
+        "meta.json": "ed0d2130a045325c6e3264bc1b988b0a69fe73519b841f9d9cf0ebd3cc93177e",
+        "payloads/Brewfile": "5e5bcd541f5fab45807ee5878c35e76e0c87b825e5d3569010ea04bdfcc8efe7",
+        "task.json": "9e58b6789a694c0705b098693f067188f246c1f184ed655f75d86499015ca51f"
+      }
+    },
+    {
+      "id": "filevault-status",
+      "name": "Report FileVault and finish a pending activation",
+      "summary": "Reports the FileVault state once a day. If FileVault is set up but waits for the user to log out, asks the user to do that.",
+      "tags": [
+        "security",
+        "compliance",
+        "filevault"
+      ],
+      "mdm": [
+        "any"
+      ],
+      "needs": [],
+      "minVersion": "0.7.0",
+      "status": "validated",
+      "files": {
+        "README.md": "97a25118845aece9c3cc3494b29e515b5f5ecc85e99e1c1020aaa3293f51df2d",
+        "meta.json": "086116bdc0db3c1a26ba8178aea3e0f0c1c074e73337822255f8f8d3a2c85988",
+        "payloads/filevault-status.sh": "42d0aaa1f9b9608ee5fe68664f978e98c3f9fc67be63d00eb74e6c42b39c51f7",
+        "task.json": "2e87aca624b801a194ea5804618ea2abd7180903cb5f2b59e617a3381a717792"
+      }
+    },
+    {
+      "id": "intel-only-apps",
+      "name": "Find apps that still need Rosetta",
+      "summary": "Lists once a week the apps in /Applications that only contain Intel code, so you can replace them before macOS 28, where Rosetta only works for certain older games.",
+      "tags": [
+        "software",
+        "inventory"
+      ],
+      "mdm": [
+        "any"
+      ],
+      "needs": [],
+      "minVersion": "0.7.1",
+      "status": "validated",
+      "files": {
+        "README.md": "a4f735a3a2e18b7072303c07843f6932e8592e73ea10af51458edb2b1c46514f",
+        "meta.json": "3e732b7f87d323bcb8409111b78719dd468ede771bf8e8d09dbeca5391971857",
+        "payloads/intel-only-apps.sh": "4cadc929a135b38fee98065d6352816075672b80b7d6372a2a999d4c6a6d495b",
+        "task.json": "ae74a437679a8b11d6787397fca938e2f3aadd1323f306fdffd79f93d71c2310"
+      }
+    },
+    {
       "id": "inventory",
       "name": "Inventory every 4 hours",
       "summary": "Sends a Jamf inventory update every 4 hours (spread over 30 minutes per Mac) and when the network changes, once the Mac is online.",
@@ -18,9 +194,32 @@
       "minVersion": "0.7.0",
       "status": "validated",
       "files": {
-        "README.md": "e0e8b6076b1e60e726f27846c45467a2fc8f48a1ce4d3363e87181455588dcad",
+        "README.md": "99e79c722d627f1b0abd4b7ed00c1c4662f6eaa2efedc61251bacbaa6b416ac2",
         "meta.json": "66e0376d18461854f8b034c9a8651f749b2d530ce7dae1ed26f3f9bab0940794",
         "task.json": "7b4468724e0396043f24ac652c35c0dc58e1ee63a70652e2ddbb3f5cd6d1ff11"
+      }
+    },
+    {
+      "id": "inventory-now",
+      "name": "Update inventory now",
+      "summary": "Lets a user or the helpdesk send a Jamf inventory update at once with `ddmplus start inventory-now`, without administrator rights.",
+      "tags": [
+        "inventory",
+        "jamf",
+        "helpdesk"
+      ],
+      "mdm": [
+        "jamf"
+      ],
+      "needs": [
+        "jamf"
+      ],
+      "minVersion": "0.7.1",
+      "status": "validated",
+      "files": {
+        "README.md": "7fdeecca50c91a7cbee9e4d70dc7c177826b6fd157c018cc231f88531bb38fb7",
+        "meta.json": "b1cf19fe1aa35e09067369c0d08238b8d3b53a406332be1453cf5ddc1c4cf5ba",
+        "task.json": "e80c283d47da2784faf85b4305fdb5af46f5be8d221d7e1a854f20414185d1fb"
       }
     },
     {
@@ -40,9 +239,201 @@
       "minVersion": "0.7.0",
       "status": "validated",
       "files": {
-        "README.md": "9d113754a3261f4b376abea87601f781d33a87d19f3bdb8b9b87620b6e4f5f80",
+        "README.md": "bbcf8e6ece024a1f80dab16d14b5fdac768706a755c6c3d52235f535fac24744",
         "meta.json": "0e5756e6d3a520403bd2d14fae014fa8eda4acaf948c974df5a67a6f8ec1074f",
         "task.json": "7802e1be203e8f5098cdd1a6db8f9e4d70ac2f627ed60b41a711a56f3fbfc47a"
+      }
+    },
+    {
+      "id": "kerberos-ticket-reminder",
+      "name": "Remind of an expired Kerberos ticket",
+      "summary": "Checks every 2 hours in the company network whether the user has a valid Kerberos ticket, and asks them to sign in if it was missing twice in a row.",
+      "tags": [
+        "kerberos",
+        "sso",
+        "network"
+      ],
+      "mdm": [
+        "any"
+      ],
+      "needs": [],
+      "minVersion": "0.7.0",
+      "status": "validated",
+      "files": {
+        "README.md": "a843fbf1e1ff3fefaa30bbfe9457f65ffc573aa3b33a5028a6872a1f35be5c2d",
+        "meta.json": "6de7fc12bcd173ffcb91cd7984bdd464020fd887a612e9a481ca65baf094dda6",
+        "task.json": "3a8008fe88e3f2e4b0ecaf09dba1f756491843289245f05554abe6abae7f5a11"
+      }
+    },
+    {
+      "id": "laptop-battery-health",
+      "name": "Report battery health",
+      "summary": "Reports the battery's condition, maximum capacity and cycle count once a week, so worn batteries can be replaced before users complain.",
+      "tags": [
+        "hardware",
+        "battery",
+        "inventory"
+      ],
+      "mdm": [
+        "any"
+      ],
+      "needs": [],
+      "minVersion": "0.7.0",
+      "status": "validated",
+      "files": {
+        "README.md": "eb8baf29c6c804465b086bac30d25e55997f3f57dc2f2e2c772190b64b589f69",
+        "meta.json": "be0602c413365930116bdc49660b60f3e6caff9cb9baa39a97d8cadd7767d46f",
+        "payloads/laptop-battery-health.sh": "2a733787ddd41f5a7feb99a7eedfc3204f68fc50ebf4589eddcf492ce12dc010",
+        "task.json": "b98cbc669fc1b2c768d97265c730d080ceae2933e44f71e03062011e73192a30"
+      }
+    },
+    {
+      "id": "low-disk-space",
+      "name": "Warn when the disk is almost full",
+      "summary": "Reports the free disk space once a day and asks the user to make room when less than 15 GB are left, before updates fail.",
+      "tags": [
+        "disk",
+        "maintenance",
+        "user"
+      ],
+      "mdm": [
+        "any"
+      ],
+      "needs": [],
+      "minVersion": "0.7.0",
+      "status": "validated",
+      "files": {
+        "README.md": "f3447a400c4d779553282a4a0d7ce001307dfa35d6e411b1568288132e488b18",
+        "meta.json": "70f64a96b173a4fa5dc565ce3a31b71f542ae3860a70fcce54ce7f895554b717",
+        "payloads/low-disk-space.sh": "7cf3c2d6d743cb5203ae77362c647ca77bfa836396d6cca1aac691ec3d3aea70",
+        "task.json": "6db6f0b3e1df54b5f3d3ccd259f00dea59d371263477dac8fc490fb4d264949a"
+      }
+    },
+    {
+      "id": "mdm-checkin-errors",
+      "name": "Check the MDM connection when check-ins fail",
+      "summary": "When the MDM client logs 3 errors within 15 minutes, checks whether the MDM server is reachable and records the result and the enrollment state.",
+      "tags": [
+        "mdm",
+        "network",
+        "log"
+      ],
+      "mdm": [
+        "any"
+      ],
+      "needs": [],
+      "minVersion": "0.7.1",
+      "status": "validated",
+      "files": {
+        "README.md": "d9d851d2433fa63e758643b2502a5c9c0d8d92ea36c58eae0d533f010e407a86",
+        "meta.json": "5f4c7b92e60e1ffdc60d7609c34bf699b3b3955180d65d5c75116c119715177f",
+        "task.json": "95100a15f8ad91109c8f2cf66eeba54ac42bf2e3607c5ee85b8320f5d1965c85"
+      }
+    },
+    {
+      "id": "mdm-connection-health",
+      "name": "Check the connection to the MDM server",
+      "summary": "Reports once a day whether the MDM server answers, separately for the system and for the logged-in user, plus the state of the enrollment. The difference shows whether to look at the proxy, the sign-in or the network.",
+      "tags": [
+        "mdm",
+        "network",
+        "inventory"
+      ],
+      "mdm": [
+        "any"
+      ],
+      "needs": [],
+      "minVersion": "0.7.0",
+      "status": "validated",
+      "files": {
+        "README.md": "770c10930eea39913ff94ccf77553235447389d7ace8d01ab45a2f92fdcf549b",
+        "meta.json": "cd8ed9818cb1b7361c965d392acacf488a8176717c2195c3d3bac40aaf8a5610",
+        "task.json": "22a82d55eed1f22b4c2fc0110638d5d25e28de5db84058c23fb68ecc03c6ae5c"
+      }
+    },
+    {
+      "id": "mscp-results",
+      "name": "Report the results of your mSCP baseline",
+      "summary": "Reads the last results of the compliance script you generated with the macOS Security Compliance Project (mSCP) and reports how many rules failed and which.",
+      "tags": [
+        "security",
+        "compliance"
+      ],
+      "mdm": [
+        "any"
+      ],
+      "needs": [],
+      "minVersion": "0.7.1",
+      "status": "validated",
+      "files": {
+        "README.md": "5ce0deda0a2a7b1d6b40cb192babba8ea562a8db30a8d21df5a4b942f8c15a90",
+        "meta.json": "e8388cd5f5537d7dc64f9f5ff29cc3e6e4f492b76902041a2e36027af18d9b1e",
+        "task.json": "aa520ffd7824af3490e1deadf956fc8bf2224c6330c8ca635a77a2fb535c9872"
+      }
+    },
+    {
+      "id": "network-diagnosis",
+      "name": "Find out why the internet doesn't work",
+      "summary": "A user starts it with `ddmplus start network-diagnosis` when something with the network is wrong. It compares the system's connection with the user's and says in a notification what to tell the helpdesk.",
+      "tags": [
+        "network",
+        "helpdesk",
+        "proxy"
+      ],
+      "mdm": [
+        "any"
+      ],
+      "needs": [],
+      "minVersion": "0.7.1",
+      "status": "validated",
+      "files": {
+        "README.md": "08587f06fb7512aa98a5c05841c1f1d27227f4ba761ef4234f199fcf57b1b9df",
+        "meta.json": "1bc61e1e738a66812a1e5c12402690c1955d36986a7e193260498fea1d5db3e0",
+        "task.json": "d22b10a4a1050fa4a5f66a2378e141f212d2fdee383d9013afcd8e629058ed86"
+      }
+    },
+    {
+      "id": "network-time-check",
+      "name": "Check the clock",
+      "summary": "Compares the Mac's clock with a time server once a day and reports the difference. From about 5 minutes on, Kerberos sign-in fails, often without a helpful message.",
+      "tags": [
+        "network",
+        "kerberos",
+        "compliance"
+      ],
+      "mdm": [
+        "any"
+      ],
+      "needs": [],
+      "minVersion": "0.7.0",
+      "status": "validated",
+      "files": {
+        "README.md": "365a67c5651c56b3a9a6f77622e69927fba82732e36d1fea75280391e626e3eb",
+        "meta.json": "8e12270465f6addcdb91c7fa7ebab04ad7718e264fb40e5b7967c7268caed48c",
+        "payloads/network-time-check.sh": "f4f9e29c0f386125a2602949c4812d4911a75dbaa53aab648e70c5dd52a3c712",
+        "task.json": "ba4317ed9741ee7ac43e30b9de91aebce44e807ae508659e0164fb39c9945576"
+      }
+    },
+    {
+      "id": "nightly-maintenance",
+      "name": "Run heavy Jamf policies at night",
+      "summary": "Runs the policies behind a custom trigger once a night, only while the Mac is on power, online and hasn't been used for 30 minutes.",
+      "tags": [
+        "jamf",
+        "maintenance"
+      ],
+      "mdm": [
+        "jamf"
+      ],
+      "needs": [
+        "jamf"
+      ],
+      "minVersion": "0.7.1",
+      "status": "validated",
+      "files": {
+        "README.md": "877f01dd87c0d2d862307aeb1a6319bfaac736e8ec9293bb21cbbb9905901b4e",
+        "meta.json": "130351fb1189e28d0d690d75bab819ac5012b955d59d520ca826a6008590449c",
+        "task.json": "b9dbe938dad54a04e8567d29e25f5040d6a66859e0d170518204f29cc5d2a96b"
       }
     },
     {
@@ -61,9 +452,51 @@
       "minVersion": "0.7.0",
       "status": "validated",
       "files": {
-        "README.md": "dde034f52c24bb37a1998f4cf528dac388943bf5cbe15e1c92eeb7484809c7da",
+        "README.md": "12be3a2451ad5c370903c0e26bf59996be8b9ab82befab5de1aa293944781081",
         "meta.json": "23e1ba267cc39c5c13aa125f5481873d1122ae69e32600c81b401a7bf94b728c",
         "task.json": "c16faf0b9710cd7b9a91ed0603a19b2fb4241fd37cf67d18b57dc785104541ca"
+      }
+    },
+    {
+      "id": "onboarding-apps",
+      "name": "Install the standard apps on a new Mac",
+      "summary": "Installs a set of apps with Installomator once per Mac, as soon as the first user is logged in and it is on power, and tells them when the Mac is ready.",
+      "tags": [
+        "onboarding",
+        "software"
+      ],
+      "mdm": [
+        "any"
+      ],
+      "needs": [
+        "installomator"
+      ],
+      "minVersion": "0.7.1",
+      "status": "validated",
+      "files": {
+        "README.md": "e936b46c04e999c3d2b492f75caf808eb5ec57e461bf95378fa8dd6cab23f538",
+        "meta.json": "e867ace758cc4e76920052a18b508582496b6fd867306045eecff103443e6d06",
+        "task.json": "5f3edb2914dda4b18a96efc679c4f936f4d8c4a1b55893a2e38b1be57622b968"
+      }
+    },
+    {
+      "id": "password-reminder",
+      "name": "Remind users before their Mac password gets too old",
+      "summary": "Looks at the age of the logged-in user's local password on Mondays and Thursdays and asks them to change it from day 80 on.",
+      "tags": [
+        "sign-in",
+        "user"
+      ],
+      "mdm": [
+        "any"
+      ],
+      "needs": [],
+      "minVersion": "0.7.1",
+      "status": "validated",
+      "files": {
+        "README.md": "2d819d7cff1e6acd0146b06def3c1ce31758a8c344690badcb01b4084e507a20",
+        "meta.json": "131724094cb1e6a40ddac45676245622a17791b4be131d44a4262d8d4564c3cb",
+        "task.json": "6b872ff6ff8fc2fa29ba46a7fbe4d2cafd6a77d97713e3a3d3569876c8d40970"
       }
     },
     {
@@ -82,9 +515,29 @@
       "minVersion": "0.7.0",
       "status": "validated",
       "files": {
-        "README.md": "a033d486c52ca361880f04367d434a78e979365b00f9e44c2937a33fcb0cef38",
+        "README.md": "cd99cec51dea4b1ecf82897a733bad3a2e498bd109663224a1e15f6fb836fd2b",
         "meta.json": "845050be744a89327106686cf812b50b7004f5227c211b55e2bf52ec27436795",
         "task.json": "70ca9cea83c90c0cae8230eeac59b68352e71be9dc167eff6f7d50c5b27b44bc"
+      }
+    },
+    {
+      "id": "required-package",
+      "name": "Install a required package and keep it at a minimum version",
+      "summary": "Checks every day whether a package is installed in at least the version you need. If not, downloads it, checks its hash and signer, and installs it.",
+      "tags": [
+        "software",
+        "packages"
+      ],
+      "mdm": [
+        "any"
+      ],
+      "needs": [],
+      "minVersion": "0.7.1",
+      "status": "validated",
+      "files": {
+        "README.md": "2f32926abb61364b5ba7936222d5728d1a0ad5a8446a93c95c141e8dab54f921",
+        "meta.json": "f10d261f6b930b4a58988aa6e501e24920bcc554163cbd992fe65c1530cd4ea6",
+        "task.json": "b0c086463d57cd6f985c4ade7d0b93cf5d59b6b5e6a79237c3d45c0f6906a1a7"
       }
     },
     {
@@ -101,12 +554,52 @@
       ],
       "needs": [],
       "minVersion": "0.7.0",
-      "status": "draft",
+      "status": "validated",
       "files": {
-        "README.md": "275060ae389881523b52a4131ba71a38dc1d83754c9d8e81e3f603b2d1441b3c",
-        "meta.json": "5e32033d7c29997bd708399c3ca11e9fd335c44c7cfe0f819b66d12f9911f975",
+        "README.md": "e0f89dfc1afc1d3a723cfb12f9f6c4ce4daa7042b80b8b456bfc99b799f775a5",
+        "meta.json": "350c50fdf9853750c82b528ff629005b05085390c367a78c66cf7bebec911ef4",
         "payloads/restart-reminder.sh": "e055f71f7feb554cd6487d9828becc199c15670a50797a2009276224f4a62af0",
         "task.json": "5523709779ee944bf5796f5b33fab21e17354b88b79d088a8c254d35b2387525"
+      }
+    },
+    {
+      "id": "security-agent-health",
+      "name": "Keep the security agent running",
+      "summary": "Checks every hour that a security agent is running and signed by its vendor. If not, restarts it once, checks again and reports the result.",
+      "tags": [
+        "security",
+        "self-healing"
+      ],
+      "mdm": [
+        "any"
+      ],
+      "needs": [],
+      "minVersion": "0.7.1",
+      "status": "validated",
+      "files": {
+        "README.md": "9b3e58f0f13116649b2a1c605bfc29d5548a32567bbf16a576338e181cc6cb75",
+        "meta.json": "8e83d4477bdfc6fbf6b047b2dc9d8aafac80086f1caed3a8a1486ffadaa88f8b",
+        "task.json": "0ab7f3e523a75334bb49430bb318adc834b428bccaf16d6e68f8ef0352cf9c7d"
+      }
+    },
+    {
+      "id": "security-report",
+      "name": "Report the security basics",
+      "summary": "Reports FileVault, System Integrity Protection, the firewall, stealth mode, Gatekeeper and the XProtect version once a day, and one value that says whether the basics are on.",
+      "tags": [
+        "security",
+        "compliance"
+      ],
+      "mdm": [
+        "any"
+      ],
+      "needs": [],
+      "minVersion": "0.7.1",
+      "status": "validated",
+      "files": {
+        "README.md": "05af2dcc88e14a06be7795e3fb54fb0f38ce430d52c8863c60d8ae6c51bb8f8d",
+        "meta.json": "d5dcd0d497fd85659517ab8a3ead3277d560aa246430734f876f6a0786dd9dda",
+        "task.json": "991a3f28cd43dfb6958c0e912725a621476dcbd0eacc3dce8f139ce4af910d73"
       }
     },
     {
@@ -122,11 +615,31 @@
       ],
       "needs": [],
       "minVersion": "0.7.0",
-      "status": "draft",
+      "status": "validated",
       "files": {
-        "README.md": "48bd01ddef66853dd299b0b53a8d061bbd0a3c231bdaa5579e9dfe9fdeffd0d1",
-        "meta.json": "aa2a17744eab5b23bf0823757664ea2f46d85a8442caef40a7e60484e1f8cb97",
+        "README.md": "e33e159b106dbec300da4fe85c4b6a795aa78a8a3d8f379e7528467d39671017",
+        "meta.json": "3da1ae1bc53ddaf3b76c4cb52ccd2b68a4ccd7ced4336e5aaee6d9bbc97d740c",
         "task.json": "f5a629abab19400f1ced3fa4b4a8aa328542876d447ab74abe388659ea2c0b61"
+      }
+    },
+    {
+      "id": "sso-health",
+      "name": "Watch Platform SSO",
+      "summary": "Checks twice a day whether the Mac is registered for Platform SSO and the user's sign-in is still valid. Asks the user to sign in again if it has expired.",
+      "tags": [
+        "sign-in",
+        "sso"
+      ],
+      "mdm": [
+        "any"
+      ],
+      "needs": [],
+      "minVersion": "0.7.1",
+      "status": "validated",
+      "files": {
+        "README.md": "3fa58c8cd4032a63c3de9f9df9b5ca90bcbc5392f63eac7299e8d00c8358a871",
+        "meta.json": "2dcacc7946dbc3e991bb1b0fb3f35f805ad3fc549b3af10dea823286d8af450f",
+        "task.json": "88e66a91942fa7221fe316364a95ea4162168872448e4d2d59168494484ac84a"
       }
     },
     {
@@ -145,10 +658,10 @@
         "installomator"
       ],
       "minVersion": "0.7.0",
-      "status": "draft",
+      "status": "validated",
       "files": {
-        "README.md": "af91de94b70d1ee610e83e89521f1b9a8a1e7546cd836cd20d1077885dd80b42",
-        "meta.json": "a22bca21888c8fe41f82809d81d3fbe38179bfa0468da2bbcc48505d2aff88a4",
+        "README.md": "97b2f4674b52d69a7653a53534cf49ee6e4702abed37da94b37cdbb66cfca445",
+        "meta.json": "ed57ae2bb9c680a95ad79e48fc8b56b3dc37ade56feb0e7855adefbd8ceb950d",
         "task.json": "0e645dc863050dc32719e10377d6a6ff4432970340eda20be61f005c915f49c0"
       }
     },
@@ -166,10 +679,10 @@
       ],
       "needs": [],
       "minVersion": "0.7.0",
-      "status": "draft",
+      "status": "validated",
       "files": {
-        "README.md": "1a07be240de5060e60664c3496437fdad0145618f3706dcf1c7b883618b137c9",
-        "meta.json": "5444aae2b6d27cac26826cd60dfeb4236988f0ac8c794c181648a412628a102a",
+        "README.md": "aad694f1981a24b755e9626e5dd0942fd54830cf066159b53505f82d4ceec533",
+        "meta.json": "ae8fc690ab627aa92c63ff10f996c118b213c46f3c5fb12e79e6ef0351cf0e91",
         "task.json": "6bcef08ccdfb689a360ea1d67ee89ad72eced5d2678b1363e0f0227e61373dc8"
       }
     },
@@ -187,11 +700,31 @@
       ],
       "needs": [],
       "minVersion": "0.7.0",
-      "status": "draft",
+      "status": "validated",
       "files": {
-        "README.md": "c841841b6851e0699d3498a0eb5c04d148c596a8807cd92a0533f48d67e357ff",
-        "meta.json": "a7176d6b054a11a50aca179af3cd3052f732cb8184204fee3bf743a9c50642ff",
+        "README.md": "8a042c7fda29b9f1b0da3b1e6acade81d669e35e3a9c51e163dea0ee8efa9d3a",
+        "meta.json": "a40773d284314989203174431d8a238c012edec7587aa1f0cab0233108f59191",
         "task.json": "a5fe2a271ecfb6fd2eda898d589e8613089bded76360b6a1de5cacc0db1792e1"
+      }
+    },
+    {
+      "id": "vpn-ready",
+      "name": "Check that the VPN can work",
+      "summary": "Checks once a day and after a restart that everything a VPN or network filter needs is there: its configuration profile, its approved system extension and its running app. Reports the first thing that is missing.",
+      "tags": [
+        "network",
+        "vpn"
+      ],
+      "mdm": [
+        "any"
+      ],
+      "needs": [],
+      "minVersion": "0.7.1",
+      "status": "validated",
+      "files": {
+        "README.md": "81b247f80cab6b13ab4a24667f6cea2b2b12cd962a8670c209c9f61fabeb57fe",
+        "meta.json": "ff112d41b67c391122413d213e6f039e6b3eb61860b8b1fd8eeb9ee28041b5dc",
+        "task.json": "edcee9473760d224047381943c7e342c77753adf33389934a43bf6e8dbdd40db"
       }
     },
     {
@@ -209,7 +742,7 @@
       "minVersion": "0.7.0",
       "status": "validated",
       "files": {
-        "README.md": "98e5bc848424e394108a74d02a1d0fc8a731d71cd73ffa4699b005eb3faaf691",
+        "README.md": "869b0a372886f196b839c438a25da262538d750ef3af7d8eb601ee89d4f2540b",
         "meta.json": "e2e7ea45fa8c7f73baee54e90786a4d607178df309e8406a348459371088f877",
         "payloads/welcome.sh": "9803a6d804c2bae02f5168f84ce90c747cfd2c6b69e1f142c15f0410d9e5049e",
         "task.json": "2b46b58101034a25550dbc112399e8ded6b766b5f8f53b0fc3f3576f0e13fe0b"

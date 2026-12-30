@@ -9,7 +9,7 @@
   ],
   "needs": [],
   "minVersion": "0.7.0",
-  "status": "draft",
+  "status": "validated",
   "sources": [
     "https://support.apple.com/en-au/guide/deployment/depd30715cbb/web",
     "https://support.apple.com/101906"

@@ -1,0 +1,41 @@
+{
+  "id": "password-reminder",
+  "name": "Remind users before their Mac password gets too old",
+  "when": {
+    "calendar": [
+      {
+        "weekday": [
+          "mon",
+          "thu"
+        ],
+        "time": "10:30"
+      }
+    ],
+    "jitter": "1h"
+  },
+  "if": {
+    "screenUnlocked": true
+  },
+  "missed": "skip",
+  "actions": [
+    {
+      "collect": "accounts"
+    },
+    {
+      "if": {
+        "value": {
+          "report": "values.acct_passwordAgeDays",
+          "greaterThan": 79
+        }
+      },
+      "then": [
+        {
+          "notify": {
+            "title": "Please change your Mac password",
+            "message": "Your password is {value:acct_passwordAgeDays} days old and must be changed after 90 days: System Settings › Users & Groups. Questions? Contact {helpdesk}."
+          }
+        }
+      ]
+    }
+  ]
+}

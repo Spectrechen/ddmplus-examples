@@ -12,7 +12,7 @@
     "installomator"
   ],
   "minVersion": "0.7.0",
-  "status": "draft",
+  "status": "validated",
   "sources": [
     "https://github.com/Installomator/Installomator/wiki",
     "https://github.com/Installomator/Installomator/tree/main/fragments/labels"

@@ -10,7 +10,7 @@
   ],
   "needs": [],
   "minVersion": "0.7.0",
-  "status": "draft",
+  "status": "validated",
   "sources": [
     "https://support.apple.com/en-au/guide/deployment/depd30715cbb/web",
     "https://github.com/apple/device-management/blob/release/declarative/declarations/configurations/softwareupdate.enforcement.specific.yaml",

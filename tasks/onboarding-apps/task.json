@@ -1,0 +1,37 @@
+{
+  "id": "onboarding-apps",
+  "name": "Install the standard apps on a new Mac",
+  "when": {
+    "every": "1h",
+    "events": [
+      "login"
+    ]
+  },
+  "if": {
+    "userLoggedIn": true,
+    "network": "reachable",
+    "onACPower": true
+  },
+  "limit": {
+    "once": "perComputer"
+  },
+  "timeout": "1h",
+  "actions": [
+    {
+      "patch": [
+        "googlechromepkg",
+        "microsoftteams",
+        "zoom"
+      ],
+      "notify": "silent",
+      "blocking": "ignore",
+      "report": "onboardingApps"
+    },
+    {
+      "notify": {
+        "title": "Your Mac is ready",
+        "message": "The standard apps are installed. Welcome! Questions? Contact {helpdesk}."
+      }
+    }
+  ]
+}

@@ -11,7 +11,7 @@ macOS shows its own notes before the deadline. This task is most useful if you t
 
 The `enf_` values show in the MDM which Macs are past due.
 
-- Needs: nothing besides ddm+
+- Needs: nothing besides ddmplus
 - MDM: any
-- ddm+ 0.7.0 or later
-- Status: draft (not yet checked by `ddmplus validate`; not yet run on a real Mac)
+- ddmplus 0.7.0 or later
+- Status: validated (passes `ddmplus validate`; not yet run on a real Mac)

@@ -1,0 +1,71 @@
+{
+  "id": "vpn-ready",
+  "name": "Check that the VPN can work",
+  "when": {
+    "every": "1d",
+    "events": [
+      "startup"
+    ]
+  },
+  "if": {
+    "userLoggedIn": true
+  },
+  "limit": {
+    "atMostEvery": "4h"
+  },
+  "actions": [
+    {
+      "if": {
+        "profile": {
+          "identifier": "com.example.vpn",
+          "report": "vpnProfile"
+        }
+      },
+      "then": [
+        {
+          "if": {
+            "extension": {
+              "bundleID": "com.example.vpn.extension",
+              "teamID": "ABCDE12345",
+              "report": "vpnExtension"
+            }
+          },
+          "then": [
+            {
+              "if": {
+                "process": {
+                  "path": "/Applications/Example VPN.app/Contents/MacOS/Example VPN",
+                  "report": "vpnApp"
+                }
+              },
+              "then": [
+                {
+                  "report": "vpnReady",
+                  "value": "ok"
+                }
+              ],
+              "else": [
+                {
+                  "report": "vpnReady",
+                  "value": "app not running"
+                }
+              ]
+            }
+          ],
+          "else": [
+            {
+              "report": "vpnReady",
+              "value": "extension not active"
+            }
+          ]
+        }
+      ],
+      "else": [
+        {
+          "report": "vpnReady",
+          "value": "profile missing"
+        }
+      ]
+    }
+  ]
+}

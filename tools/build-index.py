@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks every tasks/<id>/ folder and writes index.json (ddm+ Composer reads it from a release).
+"""Checks every tasks/<id>/ folder and writes index.json (ddmplus Composer reads it from a release).
 
   python3 tools/build-index.py           write index.json
   python3 tools/build-index.py --check   fail if index.json is missing or out of date (CI)
