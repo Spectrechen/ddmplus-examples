@@ -1,0 +1,85 @@
+{
+  "id": "mdm-connection-health",
+  "name": "Check the connection to the MDM server",
+  "when": {
+    "every": "1d",
+    "events": [
+      "startup"
+    ]
+  },
+  "if": {
+    "network": "reachable",
+    "userLoggedIn": true
+  },
+  "limit": {
+    "atMostEvery": "6h"
+  },
+  "actions": [
+    {
+      "collect": "management"
+    },
+    {
+      "if": {
+        "internet": {
+          "url": "mdm",
+          "as": "root",
+          "settle": "15s",
+          "tries": 3,
+          "report": "mdmAsRoot"
+        }
+      },
+      "then": [
+        {
+          "if": {
+            "internet": {
+              "url": "mdm",
+              "as": "user",
+              "tries": 3,
+              "report": "mdmAsUser"
+            }
+          },
+          "then": [
+            {
+              "report": "mdmConnection",
+              "value": "ok"
+            }
+          ],
+          "else": [
+            {
+              "report": "mdmConnection",
+              "value": "only the system gets through"
+            }
+          ]
+        }
+      ],
+      "else": [
+        {
+          "if": {
+            "internet": {
+              "url": "mdm",
+              "as": "user",
+              "tries": 3,
+              "report": "mdmAsUser"
+            }
+          },
+          "then": [
+            {
+              "report": "mdmConnection",
+              "value": "only the user gets through"
+            }
+          ],
+          "else": [
+            {
+              "report": "mdmConnection",
+              "value": "blocked"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "report": "mdmConnectionChecked",
+      "value": "{now}"
+    }
+  ]
+}

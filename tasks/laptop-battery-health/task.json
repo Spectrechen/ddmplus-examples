@@ -1,0 +1,33 @@
+{
+  "id": "laptop-battery-health",
+  "name": "Report battery health",
+  "when": {
+    "every": "7d"
+  },
+  "actions": [
+    {
+      "script": "payloads/laptop-battery-health.sh",
+      "parameters": [
+        "Condition"
+      ],
+      "timeout": "2m",
+      "report": "batteryCondition"
+    },
+    {
+      "script": "payloads/laptop-battery-health.sh",
+      "parameters": [
+        "Maximum Capacity"
+      ],
+      "timeout": "2m",
+      "report": "batteryCapacity"
+    },
+    {
+      "script": "payloads/laptop-battery-health.sh",
+      "parameters": [
+        "Cycle Count"
+      ],
+      "timeout": "2m",
+      "report": "batteryCycles"
+    }
+  ]
+}

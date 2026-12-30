@@ -1,0 +1,31 @@
+{
+  "id": "low-disk-space",
+  "name": "Warn when the disk is almost full",
+  "when": {
+    "every": "1d"
+  },
+  "actions": [
+    {
+      "script": "payloads/low-disk-space.sh",
+      "timeout": "1m",
+      "report": "diskFreeGB"
+    },
+    {
+      "if": {
+        "value": {
+          "report": "values.diskFreeGB",
+          "lessThan": 15
+        },
+        "screenUnlocked": true
+      },
+      "then": [
+        {
+          "notify": {
+            "title": "Your disk is almost full",
+            "message": "Only {value:diskFreeGB} GB are free, too little for macOS updates. Please empty the Trash and delete or move large files: System Settings › General › Storage shows them."
+          }
+        }
+      ]
+    }
+  ]
+}
