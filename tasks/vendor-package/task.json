@@ -1,6 +1,6 @@
 {
-  "id": "required-package",
-  "name": "Install a required package and keep it at a minimum version",
+  "id": "vendor-package",
+  "name": "Install optional software from its vendor",
   "when": {
     "every": "1d",
     "jitter": "4h"

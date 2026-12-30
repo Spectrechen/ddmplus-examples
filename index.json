@@ -88,6 +88,29 @@
       }
     },
     {
+      "id": "cached-package",
+      "name": "Install a package that Jamf cached",
+      "summary": "Installs mandatory software from a package that a Jamf policy cached on the Mac, if the app is missing or too old.",
+      "tags": [
+        "software",
+        "packages",
+        "jamf"
+      ],
+      "mdm": [
+        "jamf"
+      ],
+      "needs": [
+        "jamf"
+      ],
+      "minVersion": "0.8.0",
+      "status": "validated",
+      "files": {
+        "README.md": "ed017ef515ef3c5a6d910dac053c79cd411def0c7210e305e20cc3b64503d3de",
+        "meta.json": "63d285889e53af3526301357816fca0806714fca3767e5608b89826e80f77051",
+        "task.json": "b06e9ff0ef9cc3457cbadbcc9b1fa4e88a8a46c142287d983c490b88f3b8a8da"
+      }
+    },
+    {
       "id": "certificate-expiry",
       "name": "Warn before a Wi-Fi or VPN certificate expires",
       "summary": "Reports once a day how many days a certificate in the System keychain is still valid, and whether it needs attention.",
@@ -491,6 +514,29 @@
       }
     },
     {
+      "id": "policy-if-missing",
+      "name": "Start a Jamf policy if an app is missing",
+      "summary": "Checks every four hours whether a mandatory app is installed in at least the version you need, and starts the Jamf policy that installs it if not.",
+      "tags": [
+        "software",
+        "packages",
+        "jamf"
+      ],
+      "mdm": [
+        "jamf"
+      ],
+      "needs": [
+        "jamf"
+      ],
+      "minVersion": "0.7.0",
+      "status": "validated",
+      "files": {
+        "README.md": "46410993e79683ce9470de9f3299e7caa373d720b2450124653b844a502b8cd0",
+        "meta.json": "91d06eaf6a039c22fea756236ea7d9451592e9e6f538e373c709964766843db5",
+        "task.json": "86098519ac338e4326701e1281068a75e747796996d5133baab6d32dee8c65b1"
+      }
+    },
+    {
       "id": "proxy-heal",
       "name": "Repair the proxy when the network changes",
       "summary": "After a network change or wake, checks whether HTTPS reaches the MDM server from the user's session; if not, restarts a proxy agent, checks again and asks the user to restart if it is still broken.",
@@ -509,26 +555,6 @@
         "README.md": "cd99cec51dea4b1ecf82897a733bad3a2e498bd109663224a1e15f6fb836fd2b",
         "meta.json": "845050be744a89327106686cf812b50b7004f5227c211b55e2bf52ec27436795",
         "task.json": "70ca9cea83c90c0cae8230eeac59b68352e71be9dc167eff6f7d50c5b27b44bc"
-      }
-    },
-    {
-      "id": "required-package",
-      "name": "Install a required package and keep it at a minimum version",
-      "summary": "Checks every day whether a package is installed in at least the version you need. If not, downloads it, checks its hash and signer, and installs it.",
-      "tags": [
-        "software",
-        "packages"
-      ],
-      "mdm": [
-        "any"
-      ],
-      "needs": [],
-      "minVersion": "0.7.1",
-      "status": "validated",
-      "files": {
-        "README.md": "2f32926abb61364b5ba7936222d5728d1a0ad5a8446a93c95c141e8dab54f921",
-        "meta.json": "f10d261f6b930b4a58988aa6e501e24920bcc554163cbd992fe65c1530cd4ea6",
-        "task.json": "b0c086463d57cd6f985c4ade7d0b93cf5d59b6b5e6a79237c3d45c0f6906a1a7"
       }
     },
     {
@@ -697,6 +723,26 @@
         "README.md": "810ce9584b44d519cfb9af2009ccf49b4d7b7bd1a4371a154cfca4def5dd0794",
         "meta.json": "028b2159672a7fb96eb41349908aa09e7b8fe16b06d53c19aa36b15ce024a39e",
         "task.json": "a5fe2a271ecfb6fd2eda898d589e8613089bded76360b6a1de5cacc0db1792e1"
+      }
+    },
+    {
+      "id": "vendor-package",
+      "name": "Install optional software from its vendor",
+      "summary": "Downloads a vendor's package if it isn't installed in at least the version you need, checks its hash, signer and notarization, and installs it. For optional software.",
+      "tags": [
+        "software",
+        "packages"
+      ],
+      "mdm": [
+        "any"
+      ],
+      "needs": [],
+      "minVersion": "0.8.0",
+      "status": "validated",
+      "files": {
+        "README.md": "6d1592b32e76ff1a32dfed859db8c29f34ba74021e22a9a9dba5d8d955b10b94",
+        "meta.json": "691af406c42dd69c13815caf0b7dbc763d87f564f4ee73460e646a8f4cf24ca3",
+        "task.json": "cf3b7e67c9478c426dd1bb932a86f06f1edf52bf1857c2a6fff17c050a9f91f0"
       }
     },
     {

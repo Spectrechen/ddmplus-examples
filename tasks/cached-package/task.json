@@ -1,0 +1,54 @@
+{
+  "id": "cached-package",
+  "name": "Install a package that Jamf cached",
+  "when": {
+    "every": "1d",
+    "events": [
+      "login"
+    ]
+  },
+  "if": {
+    "network": "reachable",
+    "onACPower": true
+  },
+  "retries": {
+    "count": 2,
+    "after": "2h"
+  },
+  "timeout": "1h",
+  "actions": [
+    {
+      "if": {
+        "app": {
+          "path": "/Applications/Example Tool.app",
+          "minVersion": "2.1"
+        }
+      },
+      "then": [
+        {
+          "report": "exampleTool",
+          "value": "installed"
+        }
+      ],
+      "else": [
+        {
+          "jamf": "policy",
+          "event": "cacheExampleTool"
+        },
+        {
+          "package": "/Library/Application Support/JAMF/Waiting Room/Example Tool 2.1.pkg",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "teams": [
+            "ABCDE12345"
+          ],
+          "receipt": "com.example.tool",
+          "version": "2.1"
+        },
+        {
+          "report": "exampleTool",
+          "value": "installed {date}"
+        }
+      ]
+    }
+  ]
+}

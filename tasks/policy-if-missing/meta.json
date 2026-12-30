@@ -1,0 +1,20 @@
+{
+  "summary": "Checks every four hours whether a mandatory app is installed in at least the version you need, and starts the Jamf policy that installs it if not.",
+  "tags": [
+    "software",
+    "packages",
+    "jamf"
+  ],
+  "mdm": [
+    "jamf"
+  ],
+  "needs": [
+    "jamf"
+  ],
+  "minVersion": "0.7.0",
+  "status": "validated",
+  "sources": [
+    "https://learn.jamf.com/r/en-US/jamf-pro-documentation-current/Package_Deployment"
+  ],
+  "author": "Spectrechen"
+}
