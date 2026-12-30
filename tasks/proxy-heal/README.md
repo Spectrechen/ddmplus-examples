@@ -4,7 +4,7 @@ After a network change or wake, checks whether HTTPS reaches the MDM server from
 
 Change `com.example.proxy-agent` to the launchd label of your proxy or VPN agent before you use it.
 
-- Needs: nothing besides ddm+
+- Needs: nothing besides ddmplus
 - MDM: any
-- ddm+ 0.7.0 or later
+- ddmplus 0.7.0 or later
 - Status: validated (passes `ddmplus validate`; not yet run on a real Mac)

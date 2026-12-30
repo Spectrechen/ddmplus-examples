@@ -1,0 +1,20 @@
+{
+  "summary": "Lets a user or the helpdesk send a Jamf inventory update at once with `ddmplus start inventory-now`, without administrator rights.",
+  "tags": [
+    "inventory",
+    "jamf",
+    "helpdesk"
+  ],
+  "mdm": [
+    "jamf"
+  ],
+  "needs": [
+    "jamf"
+  ],
+  "minVersion": "0.7.1",
+  "status": "validated",
+  "sources": [
+    "https://learn.jamf.com/r/en-US/jamf-pro-documentation-current/Policies"
+  ],
+  "author": "Spectrechen"
+}

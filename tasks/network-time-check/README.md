@@ -11,7 +11,7 @@ values then keep their last state.
 The task doesn't set the clock. Turn on automatic time with a configuration profile, and check that the Macs can reach
 the time server.
 
-- Needs: nothing besides ddm+
+- Needs: nothing besides ddmplus
 - MDM: any
-- ddm+ 0.7.0 or later
-- Status: draft (not yet checked by `ddmplus validate`; not yet run on a real Mac)
+- ddmplus 0.7.0 or later
+- Status: validated (passes `ddmplus validate`; not yet run on a real Mac)

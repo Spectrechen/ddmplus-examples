@@ -17,7 +17,7 @@ login page can also give a bad result for a day.
 This task only reports. The example `proxy-heal` repairs a proxy agent. The test reaches the MDM server only, not Apple's
 push service, which MDM commands need too.
 
-- Needs: nothing besides ddm+
+- Needs: nothing besides ddmplus
 - MDM: any
-- ddm+ 0.7.0 or later
-- Status: draft (not yet checked by `ddmplus validate`; not yet run on a real Mac)
+- ddmplus 0.7.0 or later
+- Status: validated (passes `ddmplus validate`; not yet run on a real Mac)

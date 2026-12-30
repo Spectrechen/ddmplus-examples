@@ -11,7 +11,7 @@ Change the text if you use another tool.
 
 `kerberosTicket` says until when the ticket is valid, or `none`.
 
-- Needs: nothing besides ddm+
+- Needs: nothing besides ddmplus
 - MDM: any
-- ddm+ 0.7.0 or later
-- Status: draft (not yet checked by `ddmplus validate`; not yet run on a real Mac)
+- ddmplus 0.7.0 or later
+- Status: validated (passes `ddmplus validate`; not yet run on a real Mac)

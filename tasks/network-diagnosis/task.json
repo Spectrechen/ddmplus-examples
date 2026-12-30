@@ -1,0 +1,72 @@
+{
+  "id": "network-diagnosis",
+  "name": "Find out why the internet doesn't work",
+  "userCanStart": true,
+  "when": {},
+  "if": {
+    "userLoggedIn": true
+  },
+  "limit": {
+    "atMostEvery": "5m"
+  },
+  "actions": [
+    {
+      "if": {
+        "internet": {
+          "url": "mdm",
+          "as": "root",
+          "settle": "1s",
+          "report": "netSystem"
+        }
+      },
+      "then": [
+        {
+          "if": {
+            "internet": {
+              "url": "mdm",
+              "as": "user",
+              "settle": "1s",
+              "report": "netUser"
+            }
+          },
+          "then": [
+            {
+              "report": "networkDiagnosis",
+              "value": "ok {now}"
+            },
+            {
+              "notify": {
+                "title": "The connection works",
+                "message": "Your Mac reaches the company's server. If one website or app doesn't work, contact {helpdesk} and name it."
+              }
+            }
+          ],
+          "else": [
+            {
+              "report": "networkDiagnosis",
+              "value": "user blocked {now}"
+            },
+            {
+              "notify": {
+                "title": "Your sign-in to the network is missing",
+                "message": "Your Mac is connected, but your apps don't get through. Tell {helpdesk}: user blocked, proxy or sign-in."
+              }
+            }
+          ]
+        }
+      ],
+      "else": [
+        {
+          "report": "networkDiagnosis",
+          "value": "no connection {now}"
+        },
+        {
+          "notify": {
+            "title": "No connection",
+            "message": "Your Mac doesn't reach the company's server. Try another network. If that doesn't help, tell {helpdesk}: no connection."
+          }
+        }
+      ]
+    }
+  ]
+}

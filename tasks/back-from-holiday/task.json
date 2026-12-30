@@ -1,0 +1,46 @@
+{
+  "id": "back-from-holiday",
+  "name": "Catch up after a long absence",
+  "when": {
+    "events": [
+      {
+        "returned": "5d"
+      }
+    ]
+  },
+  "if": {
+    "screenUnlocked": true,
+    "network": "reachable"
+  },
+  "actions": [
+    {
+      "collect": "sso"
+    },
+    {
+      "collect": "enforcement"
+    },
+    {
+      "collect": "security"
+    },
+    {
+      "report": "backSince",
+      "value": "{now}"
+    },
+    {
+      "if": {
+        "value": {
+          "report": "values.enf_state",
+          "equals": "past due"
+        }
+      },
+      "then": [
+        {
+          "notify": {
+            "title": "Welcome back",
+            "message": "macOS {value:enf_version} is overdue and your Mac may restart soon. Please save your work and install it under System Settings › General › Software Update."
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -11,7 +11,7 @@ space macOS can free by itself (purgeable), such as local snapshots.
 If your config.json already fills `diskFreeGB` in `reports.values`, change the key here. The note comes once a day while
 the disk is almost full. The task deletes nothing.
 
-- Needs: nothing besides ddm+
+- Needs: nothing besides ddmplus
 - MDM: any
-- ddm+ 0.7.0 or later
-- Status: draft (not yet checked by `ddmplus validate`; not yet run on a real Mac)
+- ddmplus 0.7.0 or later
+- Status: validated (passes `ddmplus validate`; not yet run on a real Mac)

@@ -10,7 +10,7 @@
   ],
   "needs": [],
   "minVersion": "0.7.0",
-  "status": "draft",
+  "status": "validated",
   "sources": [
     "https://support.apple.com/en-am/101555",
     "https://support.apple.com/guide/deployment/dep2bcde692e"

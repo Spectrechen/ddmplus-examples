@@ -1,0 +1,36 @@
+{
+  "id": "agent-config-drift",
+  "name": "Repair an agent that talks to the wrong server",
+  "when": {
+    "every": "4h"
+  },
+  "if": {
+    "network": "reachable"
+  },
+  "actions": [
+    {
+      "if": {
+        "file": {
+          "path": "/Library/Preferences/com.example.agent.plist",
+          "key": "ServerURL",
+          "equals": "https://agent.example.com",
+          "report": "agentServer"
+        },
+        "tolerate": {
+          "failures": 3,
+          "within": "1d"
+        }
+      },
+      "else": [
+        {
+          "jamf": "policy",
+          "event": "repair-agent"
+        },
+        {
+          "report": "agentRepaired",
+          "value": "{now}"
+        }
+      ]
+    }
+  ]
+}

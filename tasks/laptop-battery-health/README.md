@@ -12,7 +12,7 @@ designs batteries to keep up to 80% at the maximum cycle count.
 Use the values for a list in your MDM, e.g. with `ddmplus carrier jamf-ea values.batteryCondition` or
 `ddmplus carrier intune-attribute values.batteryCondition`. The user isn't told, because replacing the battery is up to IT.
 
-- Needs: nothing besides ddm+
+- Needs: nothing besides ddmplus
 - MDM: any
-- ddm+ 0.7.0 or later
-- Status: draft (not yet checked by `ddmplus validate`; not yet run on a real Mac)
+- ddmplus 0.7.0 or later
+- Status: validated (passes `ddmplus validate`; not yet run on a real Mac)

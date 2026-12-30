@@ -1,0 +1,19 @@
+{
+  "summary": "Installs a set of apps with Installomator once per Mac, as soon as the first user is logged in and it is on power, and tells them when the Mac is ready.",
+  "tags": [
+    "onboarding",
+    "software"
+  ],
+  "mdm": [
+    "any"
+  ],
+  "needs": [
+    "installomator"
+  ],
+  "minVersion": "0.7.1",
+  "status": "validated",
+  "sources": [
+    "https://github.com/Installomator/Installomator/wiki"
+  ],
+  "author": "Spectrechen"
+}

@@ -4,5 +4,5 @@ Sends a Jamf inventory update every 4 hours (spread over 30 minutes per Mac) and
 
 - Needs: jamf
 - MDM: jamf
-- ddm+ 0.7.0 or later
+- ddmplus 0.7.0 or later
 - Status: validated (passes `ddmplus validate`; not yet run on a real Mac)

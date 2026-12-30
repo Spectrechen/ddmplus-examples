@@ -11,13 +11,13 @@
    | `summary` | One or two sentences: what the task does and why |
    | `tags` | Lowercase words, e.g. `security`, `network`, `jamf` |
    | `mdm` | `["any"]` or the MDMs it needs, e.g. `["jamf"]`, `["intune"]` |
-   | `needs` | Tools besides ddm+, e.g. `jamf`, `installomator`, `swiftDialog`, `ratatoskr`, `homebrew` |
-   | `minVersion` | Lowest ddm+ version that understands the task |
-   | `status` | `draft` (not yet checked by ddm+), `validated` (passes `ddmplus validate`) or `tested` (ran on a real Mac; add `testedOn`, e.g. "macOS 26.2, Jamf Pro 11.x, 2026-12-28") |
+   | `needs` | Tools besides ddmplus, e.g. `jamf`, `installomator`, `swiftDialog`, `ratatoskr`, `homebrew` |
+   | `minVersion` | Lowest ddmplus version that understands the task |
+   | `status` | `draft` (not yet checked by ddmplus), `validated` (passes `ddmplus validate`) or `tested` (ran on a real Mac; add `testedOn`, e.g. "macOS 26.2, Jamf Pro 11.x, 2026-12-28") |
    | `sources` | Public pages the task is based on (vendor documentation, Apple docs, advisories) |
    | `author` | GitHub user name |
 
-4. Run `python3 tools/build-index.py` and commit `index.json` with your change. If you have ddm+ installed, run
+4. Run `python3 tools/build-index.py` and commit `index.json` with your change. If you have ddmplus installed, run
    `tools/validate.sh` too.
 
 ## Rules
@@ -29,6 +29,6 @@
   `com.example.*` and the `{brand}` / `{helpdesk}` placeholders.
 - **Safe by default.** Prefer typed actions over scripts. Scripts run as root unless `"as": "user"`; keep them short,
   readable, `set -eu`, without downloads from the internet.
-- **Honest status.** Without ddm+ to check it, an example is `draft`. Only the maintainer sets `validated` (after
+- **Honest status.** Without ddmplus to check it, an example is `draft`. Only the maintainer sets `validated` (after
   `tools/validate.sh`) or `tested`.
 - Changes come as pull requests; the maintainer reviews every one.
