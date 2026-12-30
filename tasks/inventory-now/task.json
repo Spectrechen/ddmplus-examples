@@ -1,0 +1,21 @@
+{
+  "id": "inventory-now",
+  "name": "Update inventory now",
+  "userCanStart": true,
+  "when": {},
+  "if": {
+    "network": "reachable"
+  },
+  "limit": {
+    "atMostEvery": "15m"
+  },
+  "actions": [
+    {
+      "jamf": "recon"
+    },
+    {
+      "report": "lastInventory",
+      "value": "{now}"
+    }
+  ]
+}

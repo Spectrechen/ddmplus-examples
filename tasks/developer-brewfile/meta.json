@@ -1,0 +1,19 @@
+{
+  "summary": "Installs the tools in a Brewfile once a week on Macs that have Homebrew, and reports the installed and outdated counts.",
+  "tags": [
+    "developer",
+    "homebrew"
+  ],
+  "mdm": [
+    "any"
+  ],
+  "needs": [
+    "homebrew"
+  ],
+  "minVersion": "0.7.1",
+  "status": "validated",
+  "sources": [
+    "https://docs.brew.sh/Brew-Bundle-and-Brewfile"
+  ],
+  "author": "Spectrechen"
+}

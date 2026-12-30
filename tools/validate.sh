@@ -1,9 +1,9 @@
 #!/bin/zsh
-# Puts every example into one temporary bundle and checks it with an installed ddm+ (ddmplus validate).
+# Puts every example into one temporary bundle and checks it with an installed ddmplus (ddmplus validate).
 set -euo pipefail
 cd "${0:A:h}/.."
 DDMPLUS="${DDMPLUS:-$(command -v ddmplus || echo /usr/local/ddmplus/bin/ddmplus)}"
-[[ -x "$DDMPLUS" ]] || { echo "ddm+ is not installed (set DDMPLUS=/path/to/ddmplus)" >&2; exit 1; }
+[[ -x "$DDMPLUS" ]] || { echo "ddmplus is not installed (set DDMPLUS=/path/to/ddmplus)" >&2; exit 1; }
 BUNDLE="$(mktemp -d)"
 trap 'rm -rf "$BUNDLE"' EXIT
 mkdir -p "$BUNDLE/payloads"

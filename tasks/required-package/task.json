@@ -1,0 +1,45 @@
+{
+  "id": "required-package",
+  "name": "Install a required package and keep it at a minimum version",
+  "when": {
+    "every": "1d",
+    "jitter": "4h"
+  },
+  "if": {
+    "network": "reachable"
+  },
+  "retries": {
+    "count": 2,
+    "after": "2h"
+  },
+  "actions": [
+    {
+      "if": {
+        "battery": {
+          "atLeast": 30
+        }
+      },
+      "then": [
+        {
+          "package": "https://files.example.com/example-tool-2.1.pkg",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "teams": [
+            "ABCDE12345"
+          ],
+          "receipt": "com.example.tool",
+          "version": "2.1"
+        },
+        {
+          "report": "exampleTool",
+          "value": "2.1 or later"
+        }
+      ],
+      "else": [
+        {
+          "report": "exampleTool",
+          "value": "waiting for power"
+        }
+      ]
+    }
+  ]
+}

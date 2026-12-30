@@ -1,0 +1,16 @@
+# Install a required package and keep it at a minimum version
+
+Checks every day whether a package is installed in at least the version you need. If not, downloads it, checks its hash and signer, and installs it.
+
+Change the address, `sha256`, `teams`, `receipt` and `version`:
+
+- sha256: `shasum -a 256 tool.pkg`
+- team ID: `pkgutil --check-signature tool.pkg` (in brackets after the signer's name)
+- receipt and version: on a Mac with the package, `pkgutil --pkgs` and `pkgutil --pkg-info <identifier>`
+
+The hash in the example is a placeholder, so nothing is installed until you change it. The receipt says that the package was installed once, not that the app is still there: if users can delete it, test with `if` `app` instead.
+
+- Needs: nothing besides ddmplus
+- MDM: any
+- ddmplus 0.7.1 or later
+- Status: validated (passes `ddmplus validate`; not yet run on a real Mac)

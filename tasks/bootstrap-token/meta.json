@@ -10,7 +10,7 @@
   ],
   "needs": [],
   "minVersion": "0.7.0",
-  "status": "draft",
+  "status": "validated",
   "sources": [
     "https://support.apple.com/guide/deployment/dep24dbdcf9e",
     "https://learn.jamf.com/r/en-US/technical-articles/Manually_Leveraging_Apples_Bootstrap_Token_Functionality",

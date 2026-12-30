@@ -1,0 +1,20 @@
+{
+  "summary": "Checks every four hours that an agent's settings file names the right server. Repairs it with a Jamf policy, but only after three wrong results within a day.",
+  "tags": [
+    "security",
+    "self-healing",
+    "jamf"
+  ],
+  "mdm": [
+    "jamf"
+  ],
+  "needs": [
+    "jamf"
+  ],
+  "minVersion": "0.7.1",
+  "status": "validated",
+  "sources": [
+    "https://learn.jamf.com/r/en-US/jamf-pro-documentation-current/Policies"
+  ],
+  "author": "Spectrechen"
+}

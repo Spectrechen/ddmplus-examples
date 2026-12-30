@@ -14,7 +14,7 @@ The task doesn't check whether the MDM holds a valid recovery key; only the MDM 
 Read the values in your MDM with a carrier script, e.g. `ddmplus carrier jamf-ea values.filevault` or
 `ddmplus carrier intune-attribute values.filevault`.
 
-- Needs: nothing besides ddm+
+- Needs: nothing besides ddmplus
 - MDM: any
-- ddm+ 0.7.0 or later
-- Status: draft (not yet checked by `ddmplus validate`; not yet run on a real Mac)
+- ddmplus 0.7.0 or later
+- Status: validated (passes `ddmplus validate`; not yet run on a real Mac)

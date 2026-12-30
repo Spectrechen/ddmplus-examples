@@ -1,0 +1,53 @@
+{
+  "id": "certificate-expiry",
+  "name": "Warn before a Wi-Fi or VPN certificate expires",
+  "when": {
+    "every": "1d"
+  },
+  "actions": [
+    {
+      "script": "payloads/certificate-expiry.sh",
+      "parameters": [
+        "Example Device Certificate"
+      ],
+      "timeout": "1m",
+      "report": "certificateDays"
+    },
+    {
+      "if": {
+        "value": {
+          "report": "values.certificateDays",
+          "equals": "missing"
+        }
+      },
+      "then": [
+        {
+          "report": "certificateState",
+          "value": "missing"
+        }
+      ],
+      "else": [
+        {
+          "if": {
+            "value": {
+              "report": "values.certificateDays",
+              "lessThan": 21
+            }
+          },
+          "then": [
+            {
+              "report": "certificateState",
+              "value": "renew"
+            }
+          ],
+          "else": [
+            {
+              "report": "certificateState",
+              "value": "ok"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
