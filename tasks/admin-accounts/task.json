@@ -1,0 +1,17 @@
+{
+  "id": "admin-accounts",
+  "name": "Report unexpected local admin accounts",
+  "when": {
+    "every": "1d"
+  },
+  "actions": [
+    {
+      "script": "payloads/admin-accounts.sh",
+      "parameters": [
+        "localadmin"
+      ],
+      "timeout": "1m",
+      "report": "adminAccountsExtra"
+    }
+  ]
+}

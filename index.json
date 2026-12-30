@@ -2,6 +2,28 @@
   "formatVersion": 1,
   "tasks": [
     {
+      "id": "admin-accounts",
+      "name": "Report unexpected local admin accounts",
+      "summary": "Reports once a day which local accounts have administrator rights although they are not on your list of allowed admins.",
+      "tags": [
+        "security",
+        "compliance",
+        "accounts"
+      ],
+      "mdm": [
+        "any"
+      ],
+      "needs": [],
+      "minVersion": "0.7.0",
+      "status": "validated",
+      "files": {
+        "README.md": "11b73a0e39f2f25d8252b9b75061d0d522a456ab3f926e915f29158fae79345b",
+        "meta.json": "8b6d29e0333dafdcee07d4f91f27d04df1a5b65e8ab67b54eed110f632304b77",
+        "payloads/admin-accounts.sh": "ce63ac97d8b7db9737b2f979b8aebdf220426ea98591320d5cfcfdf50cda8b79",
+        "task.json": "1452887bdcbe9dc55040ab0d2cb9c574aa6abb06b5bd403ca6a2c98ba57e3e71"
+      }
+    },
+    {
       "id": "agent-config-drift",
       "name": "Repair an agent that talks to the wrong server",
       "summary": "Checks every four hours that an agent's settings file names the right server. Repairs it with a Jamf policy, but only after three wrong results within a day.",
@@ -43,6 +65,28 @@
         "README.md": "8b19374f1f4a6bf2b1bbad5b4ccf827788ccdf3d7bcbe33db9d7cbccc8146381",
         "meta.json": "ad5a38d82d360ae2c1bc59ed2da1e8e3c63bc2a088a71b7f10c36690c0312317",
         "task.json": "610a9219f862479a9ad6a90f5419160e61d4a9619d88145b4e20574ef9efe59e"
+      }
+    },
+    {
+      "id": "bootstrap-token",
+      "name": "Report a missing bootstrap token",
+      "summary": "Reports whether the MDM holds the Mac's bootstrap token, and whether the logged-in user has a secure token. Without the token, Macs with Apple silicon may need a user's password to install managed updates.",
+      "tags": [
+        "security",
+        "enrollment",
+        "updates"
+      ],
+      "mdm": [
+        "any"
+      ],
+      "needs": [],
+      "minVersion": "0.7.0",
+      "status": "validated",
+      "files": {
+        "README.md": "5f9a52626b6a596b92ff9ffac4df75e06f44ef7307cc298b80cad54cb0776f7d",
+        "meta.json": "d9b12e05e2b519c877c2bdcf95721c1def9a5756da2ba3657060cf95917cf148",
+        "payloads/bootstrap-token.sh": "c5973b876fe5f2b1c81eba2a6729ecbeba93d50df9b73d73ea50e57e9c78f291",
+        "task.json": "3f2488652a42a0ea03bca2028f837774fd2d6e1e26469d5f38e809a937bf41a1"
       }
     },
     {
@@ -88,6 +132,28 @@
         "meta.json": "ed0d2130a045325c6e3264bc1b988b0a69fe73519b841f9d9cf0ebd3cc93177e",
         "payloads/Brewfile": "5e5bcd541f5fab45807ee5878c35e76e0c87b825e5d3569010ea04bdfcc8efe7",
         "task.json": "9e58b6789a694c0705b098693f067188f246c1f184ed655f75d86499015ca51f"
+      }
+    },
+    {
+      "id": "filevault-status",
+      "name": "Report FileVault and finish a pending activation",
+      "summary": "Reports the FileVault state once a day. If FileVault is set up but waits for the user to log out, asks the user to do that.",
+      "tags": [
+        "security",
+        "compliance",
+        "filevault"
+      ],
+      "mdm": [
+        "any"
+      ],
+      "needs": [],
+      "minVersion": "0.7.0",
+      "status": "validated",
+      "files": {
+        "README.md": "97a25118845aece9c3cc3494b29e515b5f5ecc85e99e1c1020aaa3293f51df2d",
+        "meta.json": "086116bdc0db3c1a26ba8178aea3e0f0c1c074e73337822255f8f8d3a2c85988",
+        "payloads/filevault-status.sh": "42d0aaa1f9b9608ee5fe68664f978e98c3f9fc67be63d00eb74e6c42b39c51f7",
+        "task.json": "2e87aca624b801a194ea5804618ea2abd7180903cb5f2b59e617a3381a717792"
       }
     },
     {

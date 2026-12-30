@@ -1,0 +1,31 @@
+{
+  "id": "filevault-status",
+  "name": "Report FileVault and finish a pending activation",
+  "when": {
+    "every": "1d"
+  },
+  "actions": [
+    {
+      "script": "payloads/filevault-status.sh",
+      "timeout": "1m",
+      "report": "filevault"
+    },
+    {
+      "if": {
+        "value": {
+          "report": "values.filevault",
+          "equals": "deferred"
+        },
+        "screenUnlocked": true
+      },
+      "then": [
+        {
+          "notify": {
+            "title": "Finish turning on disk encryption",
+            "message": "Please save your work, log out and log in again. Enter your password if you are asked for it. Questions? Contact {helpdesk}."
+          }
+        }
+      ]
+    }
+  ]
+}
