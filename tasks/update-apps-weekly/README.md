@@ -9,7 +9,7 @@ folder.
 - If an app is open, the user is asked; without an answer within `promptTimeout` (1 hour) the update waits for next week.
 - A task stops at its first failed action, so if one download fails, the apps after it wait too. Put the most important
   app first, or make one task per app.
-- Installomator must be installed (see the example `update-installomator`), and its default path is
+- Install Installomator with your MDM first; without it the task fails. `update-installomator` keeps it current, and its default path is
   `/usr/local/Installomator/Installomator.sh`.
 - `firefoxpkg` installs the US English build. Leave Firefox out if you use another language or the ESR version.
 - Leave out apps that your MDM or their own updater already keeps current.

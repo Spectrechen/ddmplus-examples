@@ -16,39 +16,20 @@
   },
   "actions": [
     {
-      "collect": "packages"
+      "brew": "install",
+      "formulae": [
+        "git",
+        "jq",
+        "shellcheck"
+      ],
+      "timeout": "1h"
     },
     {
-      "if": {
-        "value": {
-          "report": "values.pkg_brew",
-          "notEquals": "missing"
-        }
-      },
-      "then": [
-        {
-          "brew": "install",
-          "formulae": [
-            "git",
-            "jq",
-            "shellcheck"
-          ],
-          "timeout": "1h"
-        },
-        {
-          "report": "developerTools",
-          "value": "current {date}"
-        },
-        {
-          "collect": "packages"
-        }
-      ],
-      "else": [
-        {
-          "report": "developerTools",
-          "value": "no Homebrew"
-        }
-      ]
+      "report": "developerTools",
+      "value": "current {date}"
+    },
+    {
+      "collect": "packages"
     }
   ]
 }

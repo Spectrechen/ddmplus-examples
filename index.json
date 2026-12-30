@@ -111,7 +111,7 @@
     {
       "id": "developer-tools",
       "name": "Keep developer Macs on a common Homebrew set",
-      "summary": "Installs a common set of Homebrew tools once a week on Macs that have Homebrew, and reports the installed and outdated counts.",
+      "summary": "Installs a common set of Homebrew tools once a week, and reports the installed and outdated counts. Homebrew must be installed already.",
       "tags": [
         "developer",
         "homebrew"
@@ -125,9 +125,9 @@
       "minVersion": "0.8.0",
       "status": "validated",
       "files": {
-        "README.md": "2ff7b5b93fc40ceb66d6368fef39274f1177ca76b921b2bc50c226c514fdff38",
-        "meta.json": "0c910bc3a48e95c265226a7485227addcf4a9e9a94fabde0b2743d640ed162ba",
-        "task.json": "5d5af78ba9c64f5b445ec6d7c68a99a94908c2a386e62c91594dc8c0d97bd753"
+        "README.md": "7378d32effcdd6dcadd6e0da418e20c801f94c50259bfe4795752ad70710b520",
+        "meta.json": "7008a5f09378ab31d31b0dbfc64dc7eb9d9601ef59fd2043022b674d8baf37b7",
+        "task.json": "9d00482f9bc19b379d4f5a4849d21b6dd02bdcdb136d7d2b21c12ed3fdcc6ec9"
       }
     },
     {
@@ -465,7 +465,7 @@
       "minVersion": "0.7.1",
       "status": "validated",
       "files": {
-        "README.md": "e936b46c04e999c3d2b492f75caf808eb5ec57e461bf95378fa8dd6cab23f538",
+        "README.md": "ab780bb0dc6e6f37697b839004039e15ad2811b2d9e12fc7611e3bec3869e96d",
         "meta.json": "e867ace758cc4e76920052a18b508582496b6fd867306045eecff103443e6d06",
         "task.json": "5f3edb2914dda4b18a96efc679c4f936f4d8c4a1b55893a2e38b1be57622b968"
       }
@@ -650,7 +650,7 @@
       "minVersion": "0.7.0",
       "status": "validated",
       "files": {
-        "README.md": "97b2f4674b52d69a7653a53534cf49ee6e4702abed37da94b37cdbb66cfca445",
+        "README.md": "0de62e7242e91ff2aec1ab27e32860d7aa536f56bcdaffc0cee1dded70c5d9eb",
         "meta.json": "ed57ae2bb9c680a95ad79e48fc8b56b3dc37ade56feb0e7855adefbd8ceb950d",
         "task.json": "0e645dc863050dc32719e10377d6a6ff4432970340eda20be61f005c915f49c0"
       }
@@ -679,7 +679,7 @@
     {
       "id": "update-installomator",
       "name": "Keep Installomator up to date",
-      "summary": "Installs Installomator or updates it to the latest release once a week, so its download addresses and labels stay current.",
+      "summary": "Updates an installed Installomator to the latest release once a week, so its download addresses and labels stay current.",
       "tags": [
         "updates",
         "apps",
@@ -688,12 +688,14 @@
       "mdm": [
         "any"
       ],
-      "needs": [],
-      "minVersion": "0.7.0",
+      "needs": [
+        "installomator"
+      ],
+      "minVersion": "0.8.0",
       "status": "validated",
       "files": {
-        "README.md": "8a042c7fda29b9f1b0da3b1e6acade81d669e35e3a9c51e163dea0ee8efa9d3a",
-        "meta.json": "a40773d284314989203174431d8a238c012edec7587aa1f0cab0233108f59191",
+        "README.md": "810ce9584b44d519cfb9af2009ccf49b4d7b7bd1a4371a154cfca4def5dd0794",
+        "meta.json": "028b2159672a7fb96eb41349908aa09e7b8fe16b06d53c19aa36b15ce024a39e",
         "task.json": "a5fe2a271ecfb6fd2eda898d589e8613089bded76360b6a1de5cacc0db1792e1"
       }
     },

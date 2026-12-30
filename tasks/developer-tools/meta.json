@@ -1,5 +1,5 @@
 {
-  "summary": "Installs a common set of Homebrew tools once a week on Macs that have Homebrew, and reports the installed and outdated counts.",
+  "summary": "Installs a common set of Homebrew tools once a week, and reports the installed and outdated counts. Homebrew must be installed already.",
   "tags": [
     "developer",
     "homebrew"
